@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lugonu — Божество Бездны — Боги DCSS</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="assets/altars/zin1.png">
+</head>
+<body>
+<a class="skip" href="#main">К основному содержанию</a>
+<div class="layout">
+<aside class="sidebar">
+<a class="brand" href="index.html">Боги DCSS <small>0.35.0</small></a>
+<button class="theme-toggle" type="button" aria-pressed="false" hidden>Тёмная тема</button>
+<nav aria-labelledby="toc"><h2 id="toc">Содержание</h2><ul><li><a href="#piety">1. Благочестие (Piety)</a></li>
+<li><a href="#abilities">2. Таблица способностей</a></li>
+<li><a href="#examples">3. Механики и примеры</a></li>
+<li><a href="#skill">4. Навыки и сила способностей</a></li>
+<li><a href="#conduct">5. Религиозные ограничения</a></li>
+<li><a href="#wrath">6. Наказание за отступничество</a></li>
+<li><a href="#sources">Источники</a></li></ul></nav>
+<nav aria-labelledby="pantheon"><h2 id="pantheon">Пантеон</h2><ul><li><a href="ashenzari.html" lang="en">Ashenzari</a></li><li><a href="beogh.html" lang="en">Beogh</a></li><li><a href="cheibriados.html" lang="en">Cheibriados</a></li><li><a href="dithmenos.html" lang="en">Dithmenos</a></li><li><a href="elyvilon.html" lang="en">Elyvilon</a></li><li><a href="fedhas.html" lang="en">Fedhas</a></li><li><a href="gozag.html" lang="en">Gozag</a></li><li><a href="hepliaklqana.html" lang="en">Hepliaklqana</a></li><li><a href="ignis.html" lang="en">Ignis</a></li><li><a href="jiyva.html" lang="en">Jiyva</a></li><li><a href="kikubaaqudgha.html" lang="en">Kikubaaqudgha</a></li><li><a href="lugonu.html" lang="en" aria-current="page">Lugonu</a></li><li><a href="makhleb.html" lang="en">Makhleb</a></li><li><a href="nemelex-xobeh.html" lang="en">Nemelex Xobeh</a></li><li><a href="okawaru.html" lang="en">Okawaru</a></li><li><a href="qazlal.html" lang="en">Qazlal</a></li><li><a href="ru.html" lang="en">Ru</a></li><li><a href="sif-muna.html" lang="en">Sif Muna</a></li><li><a href="the-shining-one.html" lang="en">The Shining One</a></li><li><a href="trog.html" lang="en">Trog</a></li><li><a href="uskayaw.html" lang="en">Uskayaw</a></li><li><a href="vehumet.html" lang="en">Vehumet</a></li><li><a href="wu-jian.html" lang="en">Wu Jian</a></li><li><a href="xom.html" lang="en">Xom</a></li><li><a href="yredelemnul.html" lang="en">Yredelemnul</a></li><li><a href="zin.html" lang="en">Zin</a></li></ul></nav>
+</aside>
+<main id="main" tabindex="-1">
+<header class="hero">
+  <figure><img src="assets/altars/lugonu.png" width="64" height="64" alt=""><figcaption>Алтарь</figcaption></figure>
+  <div><p class="eyebrow">Пантеон · DCSS 0.35.0</p><h1 lang="en">Lugonu</h1><p class="epithet">Божество Бездны</p></div>
+</header>
+<p>Лугону обращает Бездну из места ссылки в инструмент. Можно убрать отдельного противника, испортить структуру комнаты или самому ненадолго уйти в иной план. Это сильные способы нарушить ход боя, но они не заменяют осторожности: шаг в Бездну сам по себе не гарантирует безопасного возвращения.</p>
+<section id="piety"><h2>1. Благочестие (Piety)</h2>
+<p>Ценит убийства и изгнания за пределами Бездны. Пока ты в Бездне, благочестие не начисляется.</p>
+</section>
+<section id="abilities"><h2>2. Таблица способностей</h2>
+<div class="table-scroll"><table>
+  <caption>Порог открытия и цена одного применения</caption>
+  <thead><tr><th scope="col">Ранг</th><th scope="col">Способность</th><th scope="col">MP</th><th scope="col">Благочестие или ресурс</th></tr></thead>
+  <tbody><tr><td><span aria-label="1 звёзд">★</span></td><th scope="row"><a href="#ability-1">Depart the Abyss</a></th><td>1</td><td>10–15</td></tr><tr><td><span aria-label="2 звёзд">★★</span></td><th scope="row"><a href="#ability-2">Banish</a></th><td>4</td><td>3–4</td></tr><tr><td><span aria-label="4 звёзд">★★★★</span></td><th scope="row"><a href="#ability-3">Corrupt</a></th><td>7</td><td>10–15</td></tr><tr><td><span aria-label="5 звёзд">★★★★★</span></td><th scope="row"><a href="#ability-4">Enter the Abyss</a></th><td>10</td><td>28–42</td></tr><tr><td><span aria-label="6 звёзд">★★★★★★</span></td><th scope="row"><a href="#ability-5">Brand Weapon With Distortion</a></th><td>—</td><td>—</td></tr></tbody>
+</table></div>
+<p class="muted">0 — с начала служения; «—» — без отдельного порога или расхода. Дополнительные условия и затраты указаны в описании. Активные молитвы ищи в меню <kbd>a</kbd>, сведения о религии — в меню <kbd>^</kbd>.</p>
+</section>
+<section id="examples"><h2>3. Механики и примеры</h2>
+<article class="ability" id="ability-1">
+<h3>Depart the Abyss</h3>
+<p>Возвращает из Бездны к месту входа.</p>
+
+<p class="example"><strong>Пример.</strong> При нежелательном изгнании используй выход, не дожидаясь случайного портала, если хватает ресурсов.</p>
+</article>
+<article class="ability" id="ability-2">
+<h3>Banish</h3>
+<p>Пытается отправить выбранного врага в Бездну. Успех даёт опыт; сопротивление всё равно оставляет ослабление.</p>
+
+<p class="example"><strong>Пример.</strong> Примени к одиночному опасному врагу, если оценка шанса в игре достаточно хороша и есть план при неудаче.</p>
+</article>
+<article class="ability" id="ability-3">
+<h3>Corrupt</h3>
+<p>За дополнительные 5 HP преобразует участок уровня и выпускает обитателей Бездны. Не действует повторно на уже искажённом этаже.</p>
+
+<p class="example"><strong>Пример.</strong> Разрушь упорную оборону комнаты, но не рассчитывай на призванных существ как на управляемых союзников.</p>
+</article>
+<article class="ability" id="ability-4">
+<h3>Enter the Abyss</h3>
+<p>Уводит в Бездну и дорого обходится по здоровью. Это средство пережить окружение, а не бесплатное перемещение.</p>
+
+<p class="example"><strong>Пример.</strong> Воспользуйся до падения HP до критического уровня; держи запас ресурсов на выход.</p>
+</article>
+<article class="ability" id="ability-5">
+<h3>Brand Weapon With Distortion</h3>
+<p>Однократно накладывает distortion на неартефактное оружие ближнего боя.</p>
+
+<p class="example"><strong>Пример.</strong> Быстрое оружие часто активирует бренд, но учитывай, что он может переместить врага и сорвать удобную расстановку.</p>
+</article>
+</section>
+<section id="skill"><h2>4. Навыки и сила способностей</h2>
+<p>Invocations повышает силу Banish, масштаб Corrupt и надёжность переходов между мирами.</p>
+</section>
+<section id="conduct"><h2>5. Религиозные ограничения</h2>
+<p>Особых запретов нет. Бог защищает при снятии оружия с distortion и может изгнать ближайших врагов, когда пытается покарать прежнее божество.</p>
+</section>
+<section id="wrath"><h2>6. Наказание за отступничество</h2>
+<p>Пространство искажается: возможны нежелательные перемещения, изгнание в Бездну и атаки абиссальных существ. Пока гнев не закончился, Лугону не принимает обратно.</p>
+</section>
+<section id="sources"><h2>Источники</h2>
+<p>Справочник составлен для DCSS 0.35.0. Механики и числа в других версиях могут отличаться.</p>
+<ul class="sources">
+<li><a href="https://github.com/crawl/crawl/blob/0.35.0/crawl-ref/source/dat/descript/gods.txt">Внутриигровые описания богов</a> и <a href="https://github.com/crawl/crawl/blob/0.35.0/crawl-ref/source/dat/descript/ability.txt">описания способностей</a>.</li>
+<li><a href="https://github.com/crawl/crawl/blob/0.35.0/crawl-ref/source/religion.cc">Ранги и дары</a>, <a href="https://github.com/crawl/crawl/blob/0.35.0/crawl-ref/source/ability.cc">стоимость молитв</a>, <a href="https://github.com/crawl/crawl/blob/0.35.0/crawl-ref/source/god-conduct.cc">правила поведения</a> и <a href="https://github.com/crawl/crawl/blob/0.35.0/crawl-ref/source/god-wrath.cc">божественный гнев</a>.</li>
+<li><a href="https://github.com/crawl/crawl/blob/0.35.0/crawl-ref/source/rltiles/dngn/altars/lugonu.png">Оригинальный тайл алтаря</a> · <a href="assets/altars/LICENSE.txt">заметка об игровых тайлах</a>.</li>
+</ul>
+</section>
+</main>
+</div>
+</body>
+</html>

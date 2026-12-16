@@ -1,0 +1,248 @@
+#!/bin/sh
+set -eu
+
+APP_DEFAULT='/Applications/Dungeon Crawl Stone Soup - Tiles.app'
+BUNDLE_ID='net.sourceforge.crawl-ref'
+SAVE_DIR=${DCSS_SAVE_DIR:-"$HOME/Library/Application Support/Dungeon Crawl Stone Soup/saves"}
+ARCHIVE_ROOT=${DCSS_ARCHIVE_ROOT:-"$HOME/.local/state/dcss"}
+BACKUPS="$ARCHIVE_ROOT/backups"
+CHARACTERS="$ARCHIVE_ROOT/characters"
+
+usage() { printf '%s\n' 'Usage: dcss play [--app APP_PATH] | backup [name] | list | restore [name] | help'; }
+usage_error() { usage >&2; exit 2; }
+die() { printf 'dcss: %s\n' "$*" >&2; exit 1; }
+exists() { [ -e "$1" ] || [ -L "$1" ]; }
+regular_file() { [ -f "$1" ] && [ ! -L "$1" ]; }
+safe_tree() { [ -d "$1" ] && [ ! -L "$1" ] || die "expected a real directory: $1"; }
+check_tree_if_present() { if exists "$1"; then safe_tree "$1"; fi; }
+new_name() { stamp=$(date '+%Y%m%d-%H%M%S') || return; printf '%s-%s\n' "$stamp" "$$"; }
+
+valid_name() {
+  case "$1" in
+    ''|*[!A-Za-z0-9._-]*|.*|-*) die 'name must use letters, numbers, dots, underscores, or hyphens and must not start with a dot or hyphen' ;;
+  esac
+}
+confirm() {
+  printf '%s [y/N] ' "$1" >&2
+  IFS= read -r answer || return 2
+  case "$answer" in y|Y|yes|YES) return 0 ;; *) return 1 ;; esac
+}
+lock_archive() {
+  mkdir -p "$ARCHIVE_ROOT"
+  safe_tree "$ARCHIVE_ROOT"
+  lock="$ARCHIVE_ROOT/.lock"
+  mkdir "$lock" 2>/dev/null || die "cannot lock $lock; another dcss command may be running"
+  trap 'rmdir "$lock"' 0
+  trap 'exit 129' HUP
+  trap 'exit 130' INT
+  trap 'exit 143' TERM
+}
+check_game_closed() {
+  # The official Console launcher starts crawl in Terminal, outside AppKit's registry.
+  if pgrep -f '/Dungeon Crawl Stone Soup - Console\.app/Contents/Resources/crawl( |$)' >/dev/null; then
+    die 'console game process detected; close DCSS before changing saves'
+  elif [ "$?" -ne 1 ]; then
+    die 'cannot verify whether console DCSS is running'
+  fi
+  command -v swift >/dev/null 2>&1 || die 'cannot verify whether DCSS is running'
+  result=$(swift -e 'import AppKit; print(CommandLine.arguments.dropFirst().contains { !NSRunningApplication.runningApplications(withBundleIdentifier: $0).isEmpty } ? "RUNNING" : "CLOSED")' "$BUNDLE_ID" "$@" 2>/dev/null) || die 'cannot verify whether DCSS is running'
+  case "$result" in
+    CLOSED) ;;
+    RUNNING) die 'game process detected; close DCSS before changing saves' ;;
+    *) die 'cannot verify whether DCSS is running' ;;
+  esac
+}
+check_archive_paths() {
+  check_tree_if_present "$ARCHIVE_ROOT"
+  check_tree_if_present "$BACKUPS"
+}
+validate_tree() {
+  safe_tree "$1"
+  unsafe=$(find "$1" ! -type d ! -type f -print) || die "could not inspect $1"
+  [ -z "$unsafe" ] || die "symlinks or special files found in $1"
+}
+copy_backup() {
+  check_archive_paths
+  name=${1-}
+  if [ "$#" -eq 0 ]; then
+    default=$(new_name)
+    printf 'Backup name [%s] (press Enter to keep): ' "$default" >&2
+    IFS= read -r name || name=
+    name=${name:-$default}
+  fi
+  valid_name "$name"
+  target="$BACKUPS/snapshot-$name"
+  ! exists "$target" || die "backup already exists: $name"
+  check_game_closed
+  validate_tree "$SAVE_DIR"
+  mkdir -p "$BACKUPS"
+  stage=$(mktemp -d "$BACKUPS/.tmp.XXXXXX") || die 'could not stage backup'
+  if ! cp -pR "$SAVE_DIR"/. "$stage"/ || ! touch "$stage" || ! mv "$stage" "$target"; then
+    rm -rf "$stage"
+    die 'could not save backup'
+  fi
+  printf 'Backup saved: %s\n' "$name"
+}
+list_backups() {
+  check_archive_paths
+  found=no
+  for backup in "$BACKUPS"/snapshot-*; do
+    [ -d "$backup" ] && [ ! -L "$backup" ] || continue
+    printf '%s\n' "${backup##*/snapshot-}"
+    found=yes
+  done
+  if [ "$found" = no ]; then printf '%s\n' 'No backups available.'; fi
+}
+restore_backup() {
+  valid_name "$1"
+  check_archive_paths
+  selected="$BACKUPS/snapshot-$1"
+  [ -d "$selected" ] && [ ! -L "$selected" ] || die "backup not found: $1"
+  validate_tree "$selected"
+  check_tree_if_present "$SAVE_DIR"
+  if ! confirm "Replace ALL active saves with backup '$1'?"; then
+    printf '%s\n' 'Restore declined.'
+    return
+  fi
+  check_game_closed
+  if exists "$SAVE_DIR"; then
+    mkdir -p "$ARCHIVE_ROOT/pre-restore"
+    safe_tree "$ARCHIVE_ROOT/pre-restore"
+    preserved=$(mktemp -d "$ARCHIVE_ROOT/pre-restore/save-$(new_name).XXXXXX")
+    if ! cp -pR "$SAVE_DIR"/. "$preserved"/; then
+      rm -rf "$preserved"
+      die 'could not preserve current saves; restore aborted'
+    fi
+    printf 'Previous saves preserved at %s\n' "$preserved"
+  fi
+  mkdir -p "$(dirname "$SAVE_DIR")"
+  stage=$(mktemp -d "${SAVE_DIR%/}.restore.XXXXXX") || die 'could not stage restore'
+  if ! cp -pR "$selected" "$stage/replacement"; then
+    rm -rf "$stage"
+    die 'could not stage restore'
+  fi
+  if exists "$SAVE_DIR" && ! mv "$SAVE_DIR" "$stage/previous"; then
+    rm -rf "$stage"
+    die 'could not move active saves'
+  fi
+  if ! mv "$stage/replacement" "$SAVE_DIR"; then
+    if [ -d "$stage/previous" ]; then
+      mv "$stage/previous" "$SAVE_DIR" || die "rollback failed; previous saves at $stage/previous"
+    fi
+    rm -rf "$stage"
+    die 'could not install restored saves'
+  fi
+  rm -rf "$stage"
+  printf 'Restored backup: %s\n' "$1"
+}
+
+# Stage next to the destination so a failed copy never truncates a save or checkpoint.
+copy_character() (
+  source=$1 target=$2 policy=$3
+  directory=${target%/*}
+  mkdir -p "$directory"
+  safe_tree "$directory"
+  if exists "$target"; then
+    [ "$policy" = replace ] && regular_file "$target" || die "refusing to replace $target"
+  fi
+  temp=$(mktemp "$directory/.dcss.XXXXXX") || die "could not stage $target"
+  trap 'rm -f "$temp"' 0
+  cp -p "$source" "$temp" || die "could not copy $source"
+  if [ "$policy" = replace ]; then
+    mv -f "$temp" "$target" || die "could not update $target"
+  else
+    mv -n "$temp" "$target" && [ ! -e "$temp" ] || die "could not restore $target without overwriting it"
+  fi
+)
+
+# Prefer character copies, then the newest full backup that contains the save.
+offer_mode_restores() (
+  mode=$1
+  set --
+  for source_dir in "$CHARACTERS" "$BACKUPS"/snapshot-*; do
+    [ -d "$source_dir" ] && [ ! -L "$source_dir" ] || continue
+    source_dir=$source_dir$mode
+    [ -d "$source_dir" ] && [ ! -L "$source_dir" ] || continue
+    for source in "$source_dir"/*.[cC][sS] "$source_dir"/.*.[cC][sS]; do
+      regular_file "$source" || continue
+      file=${source##*/}
+      if exists "$SAVE_DIR$mode/$file"; then continue; fi
+      for seen do if [ "$seen" = "$file" ]; then continue 2; fi; done
+      set -- "$@" "$file"
+    done
+  done
+  for file do
+    if exists "$SAVE_DIR$mode/$file"; then continue; fi
+    source="$CHARACTERS$mode/$file"
+    if ! regular_file "$source"; then
+      best=
+      for snap in "$BACKUPS"/snapshot-*; do
+        [ -d "$snap" ] && [ ! -L "$snap" ] || continue
+        [ -d "$snap$mode" ] && [ ! -L "$snap$mode" ] || continue
+        regular_file "$snap$mode/$file" || continue
+        if [ -z "$best" ] || [ "$snap" -nt "$best" ]; then best=$snap; fi
+      done
+      source="$best$mode/$file"
+    fi
+    if confirm "Restore character ${mode#/}${mode:+/}$file?"; then
+      check_game_closed "$app_id"
+      # Seed the checkpoint before launch; the character may die again in this session.
+      if ! regular_file "$CHARACTERS$mode/$file"; then
+        copy_character "$source" "$CHARACTERS$mode/$file" new
+      fi
+      copy_character "$source" "$SAVE_DIR$mode/$file" new
+    else
+      status=$?
+      [ "$status" -eq 1 ] || exit "$status"
+    fi
+  done
+)
+update_mode_checkpoints() (
+  mode=$1
+  for source in "$SAVE_DIR$mode"/*.[cC][sS] "$SAVE_DIR$mode"/.*.[cC][sS]; do
+    regular_file "$source" || continue
+    file=${source##*/}
+    copy_character "$source" "$CHARACTERS$mode/$file" replace
+    directory=$(cd "$CHARACTERS$mode" && pwd -P)
+    printf 'Character backup saved: %s/%s\n' "$directory" "$file"
+  done
+)
+play() {
+  app=$APP_DEFAULT
+  if [ "${1:-}" = --app ] && [ "$#" -eq 2 ]; then app=$2; else [ "$#" -eq 0 ] || usage_error; fi
+  [ -d "$app" ] || die "app bundle not found: $app"
+  [ ! -x "$app/Contents/Resources/crawl" ] || die 'use the Tiles app; cannot wait for the Console launcher'
+  app_id=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Contents/Info.plist") || die "could not identify app: $app"
+  lock_archive
+  check_archive_paths
+  check_game_closed "$app_id"
+  check_tree_if_present "$SAVE_DIR"
+  for mode in '' /sprint /descent; do
+    check_tree_if_present "$SAVE_DIR$mode"
+    check_tree_if_present "$CHARACTERS$mode"
+    offer_mode_restores "$mode" || die 'could not read character restore confirmation; refusing to launch'
+  done
+  check_game_closed "$app_id"
+  open -W "$app" || die 'could not launch or wait for DCSS'
+  check_game_closed "$app_id"
+  check_tree_if_present "$SAVE_DIR"
+  for mode in '' /sprint /descent; do
+    check_tree_if_present "$SAVE_DIR$mode"
+    update_mode_checkpoints "$mode"
+  done
+}
+
+case "${1:-}" in
+  help|-h|--help) usage ;;
+  play) shift; play "$@" ;;
+  backup) shift; [ "$#" -le 1 ] || usage_error; lock_archive; copy_backup "$@" ;;
+  list) [ "$#" -eq 1 ] || usage_error; list_backups ;;
+  restore)
+    shift
+    case "$#" in
+      0) list_backups ;;
+      1) lock_archive; restore_backup "$1" ;;
+      *) usage_error ;;
+    esac ;;
+  *) usage_error ;;
+esac
