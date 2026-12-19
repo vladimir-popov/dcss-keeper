@@ -46,15 +46,16 @@ characters="$DCSS_ARCHIVE_ROOT/characters"
 backups="$DCSS_ARCHIVE_ROOT/backups"
 
 # Full backups include non-character files and accept an explicit or generated name.
-[ "$("$script" list)" = 'No backups available.' ]
+[ "$("$script" list)" = 'No characters available.' ]
+[ "$("$script" list backups)" = 'No backups available.' ]
 printf '%s' alive > "$DCSS_SAVE_DIR/ReadyToDie.cs"
 printf '%s' normal > "$DCSS_SAVE_DIR/Axe.cs"
 printf '%s' sprint > "$DCSS_SAVE_DIR/sprint/Axe.cs"
 printf '%s' before > "$DCSS_SAVE_DIR/logfile"
 "$script" backup ready-to-die
 printf '\n' | "$script" backup
-"$script" list | grep -Ex '[0-9]{8}-[0-9]{6}-[0-9]+'
-[ "$("$script" list)" = "$("$script" restore)" ]
+"$script" list backups | grep -Ex '[0-9]{8}-[0-9]{6}-[0-9]+'
+[ "$("$script" list backups)" = "$("$script" restore)" ]
 if "$script" backup ready-to-die; then exit 1; fi
 if "$script" restore ../other; then exit 1; fi
 
@@ -78,6 +79,7 @@ if printf '%s\n' "$session_output" | grep -Fq 'ReadyToDie.cs'; then exit 1; fi
 contents_are "$characters/ReadyToDie.cs" alive
 contents_are "$characters/Axe.cs" progressed
 contents_are "$characters/sprint/Axe.cs" sprint
+[ "$("$script" list)" = "$(printf 'Axe.cs\nReadyToDie.cs\nsprint/Axe.cs')" ]
 contents_are "$DCSS_SAVE_DIR/logfile" after
 [ ! -e "$characters/logfile" ]
 
@@ -91,6 +93,23 @@ rm "$DCSS_SAVE_DIR/ReadyToDie.cs"
 if failed_output=$(export FAIL_CHARACTER_COPY=yes SESSION=none; play </dev/null); then exit 1; fi
 [ -z "$failed_output" ]
 contents_are "$characters/Axe.cs" progressed
+
+# Checkpoint deletion requires both confirmations and supports mode-specific paths.
+printf '\n' | "$script" delete Axe.cs
+contents_are "$characters/Axe.cs" progressed
+printf 'y\nn\n' | "$script" delete Axe.cs
+contents_are "$characters/Axe.cs" progressed
+printf 'y\ny\n' | "$script" delete Axe.cs
+[ ! -e "$characters/Axe.cs" ]
+printf '%s' normal > "$characters/Axe.cs"
+printf '%s' sprint > "$characters/sprint/Axe.cs"
+printf 'y\ny\ny\ny\n' | "$script" delete Axe.cs sprint/Axe.cs
+[ ! -e "$characters/Axe.cs" ]
+[ ! -e "$characters/sprint/Axe.cs" ]
+printf '%s' sprint > "$characters/sprint/Axe.cs"
+printf 'y\ny\n' | "$script" delete sprint/Axe.cs
+[ ! -e "$characters/sprint/Axe.cs" ]
+if "$script" delete ../Axe.cs; then exit 1; fi
 
 # Full restore requires confirmation and preserves displaced files.
 printf '%s' current > "$DCSS_SAVE_DIR/active-only"

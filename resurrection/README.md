@@ -34,13 +34,17 @@ through a directory on your `PATH`. From the repository root, choose one of thes
   it or type a custom name. Names may contain letters, numbers, dots, underscores,
   and hyphens, and must not start with a dot or hyphen. An existing backup is never
   overwritten.
-- `dcss list` lists named full backups. `dcss restore` with no name does the same.
+- `dcss list` lists saved character checkpoints, including mode-specific paths such as
+  `sprint/Axe.cs`. `dcss list backups` lists named full backups. `dcss restore` with no
+  name also lists full backups.
+- `dcss delete CHARACTER` removes a saved character checkpoint after two confirmations.
+  Use a path such as `sprint/Axe.cs` or `descent/Axe.cs` for mode-specific saves.
 - `dcss restore NAME` asks before replacing the entire active save directory.
   If the directory exists, its previous contents are saved under `pre-restore/`.
 - `dcss help` displays usage.
 
 New full backups go to `~/.local/state/dcss/backups/`. Use the name shown by
-`dcss list`, without the on-disk `snapshot-` prefix. New character checkpoints go
+`dcss list backups`, without the on-disk `snapshot-` prefix. New character checkpoints go
 to `~/.local/state/dcss/characters/`, with separate `sprint/` and `descent/` paths.
 If no checkpoint exists for a missing save, `play` looks for it in full backups,
 preferring the newest backup directory that contains it. Character restore leaves

@@ -8,7 +8,7 @@ ARCHIVE_ROOT=${DCSS_ARCHIVE_ROOT:-"$HOME/.local/state/dcss"}
 BACKUPS="$ARCHIVE_ROOT/backups"
 CHARACTERS="$ARCHIVE_ROOT/characters"
 
-usage() { printf '%s\n' 'Usage: dcss play [--app APP_PATH] | backup [name] | list | restore [name] | help'; }
+usage() { printf '%s\n' 'Usage: dcss play [--app APP_PATH] | backup [name] | list [backups] | restore [name] | delete CHARACTER... | help'; }
 usage_error() { usage >&2; exit 2; }
 die() { printf 'dcss: %s\n' "$*" >&2; exit 1; }
 exists() { [ -e "$1" ] || [ -L "$1" ]; }
@@ -83,6 +83,21 @@ copy_backup() {
   fi
   printf 'Backup saved: %s\n' "$name"
 }
+list_characters() {
+  check_archive_paths
+  check_tree_if_present "$CHARACTERS"
+  found=no
+  for mode in '' sprint/ descent/; do
+    directory="$CHARACTERS${mode:+/$mode}"
+    [ -d "$directory" ] && [ ! -L "$directory" ] || continue
+    for character in "$directory"/*.[cC][sS] "$directory"/.*.[cC][sS]; do
+      regular_file "$character" || continue
+      printf '%s\n' "${mode}${character##*/}"
+      found=yes
+    done
+  done
+  if [ "$found" = no ]; then printf '%s\n' 'No characters available.'; fi
+}
 list_backups() {
   check_archive_paths
   found=no
@@ -92,6 +107,24 @@ list_backups() {
     found=yes
   done
   if [ "$found" = no ]; then printf '%s\n' 'No backups available.'; fi
+}
+delete_character() {
+  name=$1
+  case "$name" in
+    */*) mode=${name%/*}; file=${name##*/}; case "$mode" in sprint|descent) ;; *) usage_error ;; esac ;;
+    *) mode=; file=$name ;;
+  esac
+  case "$file" in *.cs|*.CS|*.Cs|*.cS) ;; *) usage_error ;; esac
+  case "$file" in ''|*/*|.*|*[!A-Za-z0-9._-]*) usage_error ;; esac
+  check_archive_paths
+  check_tree_if_present "$CHARACTERS"
+  check_tree_if_present "$CHARACTERS/${mode:+$mode}"
+  target="$CHARACTERS${mode:+/$mode}/$file"
+  regular_file "$target" || die "saved character not found: $name"
+  if ! confirm "Delete saved character '$name'?"; then printf '%s\n' 'Deletion declined.'; return; fi
+  if ! confirm "Really delete '$name'? This cannot be undone."; then printf '%s\n' 'Deletion declined.'; return; fi
+  rm "$target" || die "could not delete saved character: $name"
+  printf 'Deleted saved character: %s\n' "$name"
 }
 restore_backup() {
   valid_name "$1"
@@ -236,7 +269,12 @@ case "${1:-}" in
   help|-h|--help) usage ;;
   play) shift; play "$@" ;;
   backup) shift; [ "$#" -le 1 ] || usage_error; lock_archive; copy_backup "$@" ;;
-  list) [ "$#" -eq 1 ] || usage_error; list_backups ;;
+  list)
+    case "$#:${2:-}" in
+      1:) list_characters ;;
+      2:backups) list_backups ;;
+      *) usage_error ;;
+    esac ;;
   restore)
     shift
     case "$#" in
@@ -244,5 +282,10 @@ case "${1:-}" in
       1) lock_archive; restore_backup "$1" ;;
       *) usage_error ;;
     esac ;;
+  delete)
+    shift
+    [ "$#" -ge 1 ] || usage_error
+    lock_archive
+    for character do delete_character "$character"; done ;;
   *) usage_error ;;
 esac
