@@ -35,6 +35,7 @@ a:hover { color: var(--accent-hover); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .skip { position: absolute; z-index: 1; top: .6rem; left: .6rem; padding: .5rem; background: var(--side); transform: translateY(-200%); }
 .skip:focus { transform: none; }
+.menu-toggle, .menu-backdrop { display: none; }
 .layout { display: grid; grid-template-columns: minmax(14rem, 17rem) minmax(0, 1fr); min-height: 100vh; }
 .sidebar { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow-y: auto; padding: 1rem; background: var(--side); border-right: 1px solid var(--line); }
 .brand { display: grid; grid-template-columns: 3rem minmax(0, 1fr); grid-template-rows: 1.5rem 1.25rem; column-gap: .6rem; align-items: center; padding: .5rem; }
@@ -185,9 +186,14 @@ code.formula { display: inline-block; max-width: 100%; margin-inline: .08rem; pa
 
 @media (max-width: 46rem) {
   .layout { grid-template-columns: minmax(0, 1fr); }
-  .sidebar { position: static; height: auto; max-height: 15rem; border-right: 0; border-bottom: 1px solid var(--line); }
+  .menu-toggle { position: fixed; z-index: 32; top: .65rem; left: .65rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--line); border-radius: .55rem; background: var(--panel); color: var(--text); font: inherit; font-size: 1.35rem; cursor: pointer; box-shadow: 0 2px 8px #0002; }
+  .menu-toggle:hover { border-color: var(--accent); }
+  .menu-backdrop:not([hidden]) { position: fixed; z-index: 29; inset: 0; display: block; border: 0; background: #0008; }
+  .sidebar { position: fixed; z-index: 30; inset: 0 auto 0 0; width: min(17rem, 85vw); height: 100vh; height: 100dvh; max-height: none; overflow-y: auto; border-right: 1px solid var(--line); border-bottom: 0; transform: translateX(-105%); transition: transform .2s ease; }
+  .sidebar.is-open { transform: translateX(0); }
+  body.menu-open { overflow: hidden; }
   .sidebar nav ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.7rem, 1fr)); }
-  main { padding-top: 1.5rem; }
+  main { padding-top: 4rem; }
   .hero { gap: .75rem; }
   .landing-sections { grid-template-columns: minmax(0, 1fr); }
   .landing-card { min-height: 10rem; }

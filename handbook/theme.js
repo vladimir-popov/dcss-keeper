@@ -23,5 +23,34 @@
         // Theme stays applied until navigation even without storage.
       }
     });
+
+    const menuButton = document.querySelector('.menu-toggle');
+    const backdrop = document.querySelector('.menu-backdrop');
+    const sidebar = document.querySelector('#site-sidebar');
+    if (!menuButton || !backdrop || !sidebar) return;
+
+    const closeMenu = () => {
+      sidebar.classList.remove('is-open');
+      document.body.classList.remove('menu-open');
+      backdrop.hidden = true;
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.setAttribute('aria-label', 'Открыть меню');
+      menuButton.focus();
+    };
+    menuButton.addEventListener('click', () => {
+      sidebar.classList.add('is-open');
+      document.body.classList.add('menu-open');
+      backdrop.hidden = false;
+      menuButton.setAttribute('aria-expanded', 'true');
+      menuButton.setAttribute('aria-label', 'Закрыть меню');
+      sidebar.querySelector('a')?.focus();
+    });
+    backdrop.addEventListener('click', closeMenu);
+    sidebar.addEventListener('click', (event) => {
+      if (event.target.closest('a')) closeMenu();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && sidebar.classList.contains('is-open')) closeMenu();
+    });
   });
 })();
