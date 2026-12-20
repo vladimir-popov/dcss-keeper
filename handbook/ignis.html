@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ignis — Угасающий огонь — DCSS Handbook</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+</head>
+<body>
+<a class="skip" href="#main">К основному содержанию</a>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand"><a class="brand-logo" href="index.html" aria-label="DCSS Handbook — главная"><img class="brand-image brand-image-light" src="assets/dcss-light.png" width="48" height="48" alt=""><img class="brand-image brand-image-dark" src="assets/dcss-dark.png" width="48" height="48" alt=""></a><a class="brand-title" href="index.html">DCSS Handbook</a><div class="brand-meta"><small>0.35.0</small><span class="theme-control"><button class="theme-toggle" type="button" aria-label="Переключить тему" aria-pressed="false" hidden></button><span class="theme-indicator" aria-hidden="true"><img class="theme-sun" src="assets/sun.svg" alt=""><img class="theme-moon" src="assets/moon.svg" alt=""></span></span></div></div>
+<nav class="section-tabs" aria-label="Разделы справочника"><a href="gods.html" aria-current="page">Пантеон</a><a href="magic/index.html">Магия</a></nav>
+<nav aria-labelledby="toc"><h2 id="toc">Содержание</h2><ul><li><a href="#piety">1. Благочестие (Piety)</a></li>
+<li><a href="#abilities">2. Таблица способностей</a></li>
+<li><a href="#examples">3. Механики и примеры</a></li>
+<li><a href="#skill">4. Навыки и сила способностей</a></li>
+<li><a href="#conduct">5. Религиозные ограничения</a></li>
+<li><a href="#wrath">6. Наказание за отступничество</a></li>
+<li><a href="#sources">Источники</a></li></ul></nav>
+<nav aria-labelledby="pantheon"><h2 id="pantheon">Пантеон</h2><ul><li><a href="ashenzari.html" lang="en">Ashenzari</a></li><li><a href="beogh.html" lang="en">Beogh</a></li><li><a href="cheibriados.html" lang="en">Cheibriados</a></li><li><a href="dithmenos.html" lang="en">Dithmenos</a></li><li><a href="elyvilon.html" lang="en">Elyvilon</a></li><li><a href="fedhas.html" lang="en">Fedhas</a></li><li><a href="gozag.html" lang="en">Gozag</a></li><li><a href="hepliaklqana.html" lang="en">Hepliaklqana</a></li><li><a href="ignis.html" lang="en" aria-current="page">Ignis</a></li><li><a href="jiyva.html" lang="en">Jiyva</a></li><li><a href="kikubaaqudgha.html" lang="en">Kikubaaqudgha</a></li><li><a href="lugonu.html" lang="en">Lugonu</a></li><li><a href="makhleb.html" lang="en">Makhleb</a></li><li><a href="nemelex-xobeh.html" lang="en">Nemelex Xobeh</a></li><li><a href="okawaru.html" lang="en">Okawaru</a></li><li><a href="qazlal.html" lang="en">Qazlal</a></li><li><a href="ru.html" lang="en">Ru</a></li><li><a href="sif-muna.html" lang="en">Sif Muna</a></li><li><a href="the-shining-one.html" lang="en">The Shining One</a></li><li><a href="trog.html" lang="en">Trog</a></li><li><a href="uskayaw.html" lang="en">Uskayaw</a></li><li><a href="vehumet.html" lang="en">Vehumet</a></li><li><a href="wu-jian.html" lang="en">Wu Jian</a></li><li><a href="xom.html" lang="en">Xom</a></li><li><a href="yredelemnul.html" lang="en">Yredelemnul</a></li><li><a href="zin.html" lang="en">Zin</a></li></ul></nav>
+</aside>
+<main id="main" tabindex="-1">
+<header class="hero">
+  <figure><img src="assets/altars/ignis.png" width="64" height="64" alt=""><figcaption>Алтарь</figcaption></figure>
+  <div><p class="eyebrow">Пантеон · DCSS 0.35.0</p><h1 lang="en">Ignis</h1><p class="epithet">Угасающий огонь</p></div>
+</header>
+<p>Игнис — покровитель старта Cinder Acolyte. Его помощь сильна именно тогда, когда у персонажа ещё мало расходников и слабая защита, но запас благочестия ограничен и не восстанавливается обычной игрой. Это поддержка на первые кризисы, а не план развития на всё подземелье.</p>
+<section id="piety"><h2>1. Благочестие (Piety)</h2>
+<p>Начинаешь с конечным запасом благочестия; убийства и исследование его не пополняют. Сопротивление огню остаётся даже после израсходования запаса, пока ты служишь богу.</p>
+</section>
+<section id="abilities"><h2>2. Таблица способностей</h2>
+<div class="table-scroll"><table>
+  <caption>Порог открытия и цена одного применения</caption>
+  <thead><tr><th scope="col">Ранг</th><th scope="col">Способность</th><th scope="col">MP</th><th scope="col">Благочестие или ресурс</th></tr></thead>
+  <tbody><tr><td>0</td><th scope="row"><a href="#ability-1">Fire Resistance</a></th><td>—</td><td>—</td></tr><tr><td><span aria-label="1 звёзд">★</span></td><th scope="row"><a href="#ability-2">Fiery Armour</a></th><td>—</td><td>8–12</td></tr><tr><td><span aria-label="1 звёзд">★</span></td><th scope="row"><a href="#ability-3">Foxfire Swarm</a></th><td>—</td><td>12–18</td></tr><tr><td>—</td><th scope="row"><a href="#ability-4">Rising Flame</a></th><td>—</td><td>один раз</td></tr></tbody>
+</table></div>
+<p class="muted">0 — с начала служения; «—» — без отдельного порога или расхода. Дополнительные условия и затраты указаны в описании. Активные молитвы ищи в меню <kbd>a</kbd>, сведения о религии — в меню <kbd>^</kbd>.</p>
+</section>
+<section id="examples"><h2>3. Механики и примеры</h2>
+<article class="ability" id="ability-1">
+<h3>Fire Resistance</h3>
+<p>Пассивно даёт rF+, не расходуя благочестие.</p>
+
+<p class="example"><strong>Пример.</strong> Учитывай её против огня, но помни, что это сопротивление, а не иммунитет.</p>
+</article>
+<article class="ability" id="ability-2">
+<h3>Fiery Armour</h3>
+<p>Даёт +7 AC и обжигает атакующих в ближнем бою.</p>
+
+<p class="example"><strong>Пример.</strong> Подожги броню, пока враги подходят, чтобы пережить серию ударов и ответить огнём.</p>
+</article>
+<article class="ability" id="ability-3">
+<h3>Foxfire Swarm</h3>
+<p>Создаёт вокруг персонажа рой самонаводящихся огоньков. Нужны свободные клетки и путь к целям.</p>
+
+<p class="example"><strong>Пример.</strong> Вызови рой в открытой комнате; тесный коридор мешает огонькам добраться до врагов.</p>
+</article>
+<article class="ability" id="ability-4">
+<h3>Rising Flame</h3>
+<p>После короткой задержки поднимает персонажа на этаж выше. Доступна даже при исчерпанном запасе.</p>
+
+<p class="example"><strong>Пример.</strong> Нажми заранее, если обычный путь к лестнице отрезан: до подъёма ещё нужно пережить вражеские действия.</p>
+</article>
+</section>
+<section id="skill"><h2>4. Навыки и сила способностей</h2>
+<p>Invocations не нужен. Каждая огненная молитва расходует часть невосполнимого запаса либо использует одноразовый дар.</p>
+</section>
+<section id="conduct"><h2>5. Религиозные ограничения</h2>
+<p>Не используй молитвы на противников, с которыми легко справляешься сам. Rising Flame — одноразовая способность и не переносит наверх мгновенно.</p>
+</section>
+<section id="wrath"><h2>6. Наказание за отступничество</h2>
+<p>После ухода исчезает защита от огня; Игнис может наслать огненных элементалей, усилить врагов огнём или прожечь пол под ногами.</p>
+</section>
+<section id="sources"><h2>Источники</h2>
+<p>Справочник составлен для DCSS 0.35.0. Механики и числа в других версиях могут отличаться.</p>
+<ul class="sources">
+<li><a href="https://github.com/crawl/crawl/blob/0.35.0/crawl-ref/source/dat/descript/gods.txt">Внутриигровые описания богов</a> и <a href="https://github.com/crawl/crawl/blob/0.35.0/crawl-ref/source/dat/descript/ability.txt">описания способностей</a>.</li>
+<li><a href="https://github.com/crawl/crawl/blob/0.35.0/crawl-ref/source/religion.cc">Ранги и дары</a>, <a href="https://github.com/crawl/crawl/blob/0.35.0/crawl-ref/source/ability.cc">стоимость молитв</a>, <a href="https://github.com/crawl/crawl/blob/0.35.0/crawl-ref/source/god-conduct.cc">правила поведения</a> и <a href="https://github.com/crawl/crawl/blob/0.35.0/crawl-ref/source/god-wrath.cc">божественный гнев</a>.</li>
+<li><a href="https://github.com/crawl/crawl/blob/0.35.0/crawl-ref/source/rltiles/dngn/altars/ignis.png">Оригинальный тайл алтаря</a> · <a href="assets/altars/LICENSE.txt">заметка об игровых тайлах</a>.</li>
+</ul>
+</section>
+</main>
+</div>
+</body>
+</html>

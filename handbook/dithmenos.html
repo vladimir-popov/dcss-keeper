@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dithmenos — Бог теней — DCSS Handbook</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+</head>
+<body>
+<a class="skip" href="#main">К основному содержанию</a>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand"><a class="brand-logo" href="index.html" aria-label="DCSS Handbook — главная"><img class="brand-image brand-image-light" src="assets/dcss-light.png" width="48" height="48" alt=""><img class="brand-image brand-image-dark" src="assets/dcss-dark.png" width="48" height="48" alt=""></a><a class="brand-title" href="index.html">DCSS Handbook</a><div class="brand-meta"><small>0.35.0</small><span class="theme-control"><button class="theme-toggle" type="button" aria-label="Переключить тему" aria-pressed="false" hidden></button><span class="theme-indicator" aria-hidden="true"><img class="theme-sun" src="assets/sun.svg" alt=""><img class="theme-moon" src="assets/moon.svg" alt=""></span></span></div></div>
+<nav class="section-tabs" aria-label="Разделы справочника"><a href="gods.html" aria-current="page">Пантеон</a><a href="magic/index.html">Магия</a></nav>
+<nav aria-labelledby="toc"><h2 id="toc">Содержание</h2><ul><li><a href="#piety">1. Благочестие (Piety)</a></li>
+<li><a href="#abilities">2. Таблица способностей</a></li>
+<li><a href="#examples">3. Механики и примеры</a></li>
+<li><a href="#skill">4. Навыки и сила способностей</a></li>
+<li><a href="#conduct">5. Религиозные ограничения</a></li>
+<li><a href="#wrath">6. Наказание за отступничество</a></li>
+<li><a href="#sources">Источники</a></li></ul></nav>
+<nav aria-labelledby="pantheon"><h2 id="pantheon">Пантеон</h2><ul><li><a href="ashenzari.html" lang="en">Ashenzari</a></li><li><a href="beogh.html" lang="en">Beogh</a></li><li><a href="cheibriados.html" lang="en">Cheibriados</a></li><li><a href="dithmenos.html" lang="en" aria-current="page">Dithmenos</a></li><li><a href="elyvilon.html" lang="en">Elyvilon</a></li><li><a href="fedhas.html" lang="en">Fedhas</a></li><li><a href="gozag.html" lang="en">Gozag</a></li><li><a href="hepliaklqana.html" lang="en">Hepliaklqana</a></li><li><a href="ignis.html" lang="en">Ignis</a></li><li><a href="jiyva.html" lang="en">Jiyva</a></li><li><a href="kikubaaqudgha.html" lang="en">Kikubaaqudgha</a></li><li><a href="lugonu.html" lang="en">Lugonu</a></li><li><a href="makhleb.html" lang="en">Makhleb</a></li><li><a href="nemelex-xobeh.html" lang="en">Nemelex Xobeh</a></li><li><a href="okawaru.html" lang="en">Okawaru</a></li><li><a href="qazlal.html" lang="en">Qazlal</a></li><li><a href="ru.html" lang="en">Ru</a></li><li><a href="sif-muna.html" lang="en">Sif Muna</a></li><li><a href="the-shining-one.html" lang="en">The Shining One</a></li><li><a href="trog.html" lang="en">Trog</a></li><li><a href="uskayaw.html" lang="en">Uskayaw</a></li><li><a href="vehumet.html" lang="en">Vehumet</a></li><li><a href="wu-jian.html" lang="en">Wu Jian</a></li><li><a href="xom.html" lang="en">Xom</a></li><li><a href="yredelemnul.html" lang="en">Yredelemnul</a></li><li><a href="zin.html" lang="en">Zin</a></li></ul></nav>
+</aside>
+<main id="main" tabindex="-1">
+<header class="hero">
+  <figure><img src="assets/altars/dithmenos1.png" width="64" height="64" alt=""><figcaption>Алтарь</figcaption></figure>
+  <div><p class="eyebrow">Пантеон · DCSS 0.35.0</p><h1 lang="en">Dithmenos</h1><p class="epithet">Бог теней</p></div>
+</header>
+<p>Dithmenos the Shadowed управляет шумом, зрением и вниманием врагов. Его тень — отдельный союзник, который подражает оружию и школам магии персонажа, но не является точным двойником. Поздние дары позволяют поменяться с ней местами, обратить заклинания противника против других монстров или временно скрыть поле боя от всех.</p>
+<p>Это версия после переработки: старые Shadow Step, Shadow Form и постоянная Umbra не входят в этот набор. Дитменос подходит и магу, и бойцу: важно не только нанести урон, но и заметить, что тень уже появилась и её позицию можно использовать.</p>
+<section id="piety"><h2>1. Благочестие (Piety)</h2>
+<p>Благочестие начисляется за исследование новых территорий. Убийства и повторный проход по открытым клеткам благочестия не дают.</p>
+</section>
+<section id="abilities"><h2>2. Таблица способностей</h2>
+<div class="table-scroll"><table>
+  <caption>Порог открытия и цена одного применения</caption>
+  <thead><tr><th scope="col">Ранг</th><th scope="col">Способность</th><th scope="col">MP</th><th scope="col">Благочестие или ресурс</th></tr></thead>
+  <tbody><tr><td><span aria-label="1 звёзд">★</span></td><th scope="row"><a href="#ability-1">Noise Suppression</a></th><td>—</td><td>—</td></tr><tr><td><span aria-label="2 звёзд">★★</span></td><th scope="row"><a href="#ability-2">Shadow Mimic</a></th><td>—</td><td>—</td></tr><tr><td><span aria-label="3 звёзд">★★★</span></td><th scope="row"><a href="#ability-3">Shadowslip</a></th><td>4</td><td>4–6</td></tr><tr><td><span aria-label="4 звёзд">★★★★</span></td><th scope="row"><a href="#ability-4">Aphotic Marionette</a></th><td>5</td><td>3–5</td></tr><tr><td><span aria-label="5 звёзд">★★★★★</span></td><th scope="row"><a href="#ability-5">Primordial Nightfall</a></th><td>8</td><td>13–20</td></tr></tbody>
+</table></div>
+<p class="muted">0 — с начала служения; «—» — без отдельного порога или расхода. Дополнительные условия и затраты указаны в описании. Активные молитвы ищи в меню <kbd>a</kbd>, сведения о религии — в меню <kbd>^</kbd>.</p>
+</section>
+<section id="examples"><h2>3. Механики и примеры</h2>
+<article class="ability" id="ability-1">
+<h3>Noise Suppression</h3>
+<p>Уменьшает вдвое громкость шума, источник которого находится в видимой клетке. Это касается оружия, заклинаний и криков, но не даёт прямой прибавки к Stealth и не означает, что геометрический радиус шума уменьшается ровно вдвое.</p>
+
+<p class="example"><strong>Пример.</strong> Отдельная схватка с меньшей вероятностью привлечёт соседей, но громкий бой всё равно не становится бесшумным.</p>
+</article>
+<article class="ability" id="ability-2">
+<h3>Shadow Mimic</h3>
+<p>Атака или заклинание иногда создаёт неподвижную тень. Тень пользуется базовым типом твоего оружия без зачарования и бренда или своей магией на основе школы исходного заклинания.</p>
+<details><summary>Шансы появления и заклинания тени</summary>
+<p>Базовый шанс появления тени растёт от 10% до 20% для атаки и от 15% до 25% для заклинания между ★★ и ★★★★★★. Для ближних атак есть дополнительная гарантия: после долгой паузы без тени она срабатывает без броска вероятности.</p>
+<p>Если исходное заклинание относится к нескольким поддерживаемым школам, тень случайно выбирает одну из них.</p>
+<table><thead><tr><th scope="col">Школа</th><th scope="col">Заклинание тени</th></tr></thead><tbody><tr><td lang="en">Fire Magic</td><td lang="en">Shadowball</td></tr><tr><td lang="en">Ice Magic</td><td lang="en">Creeping Shadow</td></tr><tr><td lang="en">Earth Magic</td><td lang="en">Shadow Shard</td></tr><tr><td lang="en">Air Magic</td><td lang="en">Shadow Tempest</td></tr><tr><td lang="en">Conjurations</td><td lang="en">Shadow Beam</td></tr><tr><td lang="en">Alchemy</td><td lang="en">Shadow Prism</td></tr><tr><td lang="en">Necromancy</td><td lang="en">Shadow Draining</td></tr><tr><td lang="en">Summoning</td><td lang="en">Shadow Puppet</td></tr><tr><td lang="en">Hexes</td><td lang="en">Shadow Torpor</td></tr><tr><td lang="en">Translocations</td><td lang="en">Shadow Bind</td></tr><tr><td lang="en">Forgecraft</td><td lang="en">Shadow Turret</td></tr></tbody></table>
+</details>
+<p class="example"><strong>Пример.</strong> Следи за гидрой: тень с копией flaming sword не получает огненный бренд и может вызвать отрастание голов. Stone Arrow может дать Shadow Shard или Shadow Beam.</p>
+</article>
+<article class="ability" id="ability-3">
+<h3>Shadowslip</h3>
+<p>Мгновенно меняет персонажа и существующую тень местами. Враги атакуют приманку, пока не распознают обман или не убьют её. Дополнительный расход — 6% максимального HP. Пока длится обман, отвлечённый враг уязвим для удара исподтишка.</p>
+<figure class="diagram">
+<svg viewBox="0 0 340 133" role="img" aria-labelledby="swap-title">
+<title id="swap-title">До обмена враг атакует игрока слева; после обмена он атакует тень на той же клетке.</title>
+<g fill="currentColor" text-anchor="middle" font-size="14">
+<text x="30" y="38">До</text><text x="30" y="95">После</text>
+<text x="100" y="38">Игрок</text><text x="270" y="38">Тень</text>
+<text x="100" y="95">Тень</text><text x="270" y="95">Игрок</text>
+</g>
+<g class="diagram-enemy" text-anchor="middle" font-size="14">
+<text x="180" y="38">← Враг</text><text x="180" y="95">← Враг</text>
+</g>
+<path class="diagram-divider" d="M 70 66 H 304" stroke-dasharray="4 4"/>
+</svg>
+<figcaption>Условная схема: враг бьёт по прежней позиции, хотя там уже тень.</figcaption>
+</figure>
+<p class="example"><strong>Пример.</strong> Если тень появилась по другую сторону врага, поменяйся с ней местами, чтобы выйти к проходу или ударить отвлечённого монстра.</p>
+</article>
+<article class="ability" id="ability-4">
+<h3>Aphotic Marionette</h3>
+<p>Выбранный маг пытается применить от трёх до шести подходящих заклинаний на твоей стороне в зависимости от Invocations. Если больше нет допустимых действий, серия заканчивается раньше. Его призванные существа служат тебе; часть положительных эффектов попадает на тебя. На одном монстре удаётся применить молитву лишь один раз.</p>
+
+<p class="example"><strong>Пример.</strong> Осмотри мага через x → v: заклинания с «!» исключены. Fireball полезен, если рядом есть другие враги, а подходящее усиление может сработать без второй цели.</p>
+</article>
+<article class="ability" id="ability-5">
+<h3>Primordial Nightfall</h3>
+<p>Сводит радиус видимости к нулю, после чего он постепенно восстанавливается. Базовая длительность — 16–24 стандартных хода, плюс примерно две трети уровня Invocations. Повторное применение до завершения эффекта невозможно. Прицельные атаки через тьму недоступны и тебе.</p>
+
+<p class="example"><strong>Пример.</strong> Прерви обстрел со стороны видимых магов и уйди за угол. Если враг уже соседний, тьма не превращает ближний бой в безопасный.</p>
+</article>
+</section>
+<section id="skill"><h2>4. Навыки и сила способностей</h2>
+<p>Invocations делает тень живучее, продлевает обман Shadowslip, увеличивает число заклинаний Marionette и длительность Nightfall. Это не прямой бонус к урону каждой атаки тени.</p>
+</section>
+<section id="conduct"><h2>5. Религиозные ограничения</h2>
+<p>Дитменос не считается злым божеством; особых запретов на огонь, некромантию, экипировку или призыв нет.</p>
+</section>
+<section id="wrath"><h2>6. Наказание за отступничество</h2>
+<p>Одна из четырёх равновероятных кар: несколько враждебных теней (возможен Slow), враждебная копия персонажа, сон на 5–10 ходов или Sentinel’s Mark. Метка выдаёт позицию врагам; Potion of Cancellation помогает её снять.</p>
+</section>
+<section id="sources"><h2>Источники</h2>
+<p>Справочник составлен для DCSS 0.35.0. Механики и числа в других версиях могут отличаться.</p>
+<ul class="sources">
+<li><a href="https://github.com/crawl/crawl/blob/0.35.0/crawl-ref/source/dat/descript/gods.txt">Внутриигровые описания богов</a> и <a href="https://github.com/crawl/crawl/blob/0.35.0/crawl-ref/source/dat/descript/ability.txt">описания способностей</a>.</li>
+<li><a href="https://github.com/crawl/crawl/blob/0.35.0/crawl-ref/source/religion.cc">Ранги и дары</a>, <a href="https://github.com/crawl/crawl/blob/0.35.0/crawl-ref/source/ability.cc">стоимость молитв</a>, <a href="https://github.com/crawl/crawl/blob/0.35.0/crawl-ref/source/god-conduct.cc">правила поведения</a> и <a href="https://github.com/crawl/crawl/blob/0.35.0/crawl-ref/source/god-wrath.cc">божественный гнев</a>.</li>
+<li><a href="https://github.com/crawl/crawl/blob/0.35.0/crawl-ref/source/rltiles/dngn/altars/dithmenos1.png">Оригинальный тайл алтаря</a> · <a href="assets/altars/LICENSE.txt">заметка об игровых тайлах</a>.</li>
+</ul><p>История переработки: <a href="https://github.com/crawl/crawl/wiki/Dithmenos-Revamp-for-0.32">Dithmenos Revamp for 0.32</a>.</p>
+</section>
+</main>
+</div>
+</body>
+</html>

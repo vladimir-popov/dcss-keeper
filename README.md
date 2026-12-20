@@ -20,9 +20,10 @@ archives and offer the dead a path back into the Dungeon.
 The Dungeon claims every adventurer eventually. Here, at least, their story may
 continue.
 
-## The Pantheon
+## Handbook
 
-A Russian-language guide to the 26 playable gods of DCSS 0.35.0, with descriptions,
-abilities, and altar imagery.
+A Russian-language static reference to the DCSS 0.35.0 pantheon and magic.
+The handbook includes spell catalogs for all 11 DCSS 0.35.0 magic schools.
 
-- [Read its notes and build instructions](pantheon/README.md)
+- [Open the handbook](handbook/index.html)
+- [Read its notes and build instructions](handbook/README.md)

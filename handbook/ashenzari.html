@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ashenzari — Скованный бог знания — DCSS Handbook</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+</head>
+<body>
+<a class="skip" href="#main">К основному содержанию</a>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand"><a class="brand-logo" href="index.html" aria-label="DCSS Handbook — главная"><img class="brand-image brand-image-light" src="assets/dcss-light.png" width="48" height="48" alt=""><img class="brand-image brand-image-dark" src="assets/dcss-dark.png" width="48" height="48" alt=""></a><a class="brand-title" href="index.html">DCSS Handbook</a><div class="brand-meta"><small>0.35.0</small><span class="theme-control"><button class="theme-toggle" type="button" aria-label="Переключить тему" aria-pressed="false" hidden></button><span class="theme-indicator" aria-hidden="true"><img class="theme-sun" src="assets/sun.svg" alt=""><img class="theme-moon" src="assets/moon.svg" alt=""></span></span></div></div>
+<nav class="section-tabs" aria-label="Разделы справочника"><a href="gods.html" aria-current="page">Пантеон</a><a href="magic/index.html">Магия</a></nav>
+<nav aria-labelledby="toc"><h2 id="toc">Содержание</h2><ul><li><a href="#piety">1. Благочестие (Piety)</a></li>
+<li><a href="#abilities">2. Таблица способностей</a></li>
+<li><a href="#examples">3. Механики и примеры</a></li>
+<li><a href="#skill">4. Навыки и сила способностей</a></li>
+<li><a href="#conduct">5. Религиозные ограничения</a></li>
+<li><a href="#wrath">6. Наказание за отступничество</a></li>
+<li><a href="#sources">Источники</a></li></ul></nav>
+<nav aria-labelledby="pantheon"><h2 id="pantheon">Пантеон</h2><ul><li><a href="ashenzari.html" lang="en" aria-current="page">Ashenzari</a></li><li><a href="beogh.html" lang="en">Beogh</a></li><li><a href="cheibriados.html" lang="en">Cheibriados</a></li><li><a href="dithmenos.html" lang="en">Dithmenos</a></li><li><a href="elyvilon.html" lang="en">Elyvilon</a></li><li><a href="fedhas.html" lang="en">Fedhas</a></li><li><a href="gozag.html" lang="en">Gozag</a></li><li><a href="hepliaklqana.html" lang="en">Hepliaklqana</a></li><li><a href="ignis.html" lang="en">Ignis</a></li><li><a href="jiyva.html" lang="en">Jiyva</a></li><li><a href="kikubaaqudgha.html" lang="en">Kikubaaqudgha</a></li><li><a href="lugonu.html" lang="en">Lugonu</a></li><li><a href="makhleb.html" lang="en">Makhleb</a></li><li><a href="nemelex-xobeh.html" lang="en">Nemelex Xobeh</a></li><li><a href="okawaru.html" lang="en">Okawaru</a></li><li><a href="qazlal.html" lang="en">Qazlal</a></li><li><a href="ru.html" lang="en">Ru</a></li><li><a href="sif-muna.html" lang="en">Sif Muna</a></li><li><a href="the-shining-one.html" lang="en">The Shining One</a></li><li><a href="trog.html" lang="en">Trog</a></li><li><a href="uskayaw.html" lang="en">Uskayaw</a></li><li><a href="vehumet.html" lang="en">Vehumet</a></li><li><a href="wu-jian.html" lang="en">Wu Jian</a></li><li><a href="xom.html" lang="en">Xom</a></li><li><a href="yredelemnul.html" lang="en">Yredelemnul</a></li><li><a href="zin.html" lang="en">Zin</a></li></ul></nav>
+</aside>
+<main id="main" tabindex="-1">
+<header class="hero">
+  <figure><img src="assets/altars/ashenzari.png" width="64" height="64" alt=""><figcaption>Алтарь</figcaption></figure>
+  <div><p class="eyebrow">Пантеон · DCSS 0.35.0</p><h1 lang="en">Ashenzari</h1><p class="epithet">Скованный бог знания</p></div>
+</header>
+<p>Ашенцари усиливает навыки через проклятия экипировки и раскрывает информацию о подземелье. Его «проклятие» — добровольная специализация: пока предмет надет, он полезнее, но снять его можно только уничтожив. Ключевое решение — выбрать, какие слоты ты готов надолго зафиксировать, а какие нужны для смены сопротивлений.</p>
+<section id="piety"><h2>1. Благочестие (Piety)</h2>
+<p>Исследование постепенно подготавливает предложения проклятий. Сила связи и благочестие определяются надетыми проклятыми предметами, а не числом убитых врагов.</p>
+</section>
+<section id="abilities"><h2>2. Таблица способностей</h2>
+<div class="table-scroll"><table>
+  <caption>Порог открытия и цена одного применения</caption>
+  <thead><tr><th scope="col">Ранг</th><th scope="col">Способность</th><th scope="col">MP</th><th scope="col">Благочестие или ресурс</th></tr></thead>
+  <tbody><tr><td>—</td><th scope="row"><a href="#ability-1">Ritual of Binding</a></th><td>—</td><td>—</td></tr><tr><td>—</td><th scope="row"><a href="#ability-2">Shatter the Chains</a></th><td>—</td><td>—</td></tr><tr><td>0–4</td><th scope="row"><a href="#ability-3">Божественное восприятие</a></th><td>—</td><td>—</td></tr></tbody>
+</table></div>
+<p class="muted">0 — с начала служения; «—» — без отдельного порога или расхода. Дополнительные условия и затраты указаны в описании. Активные молитвы ищи в меню <kbd>a</kbd>, сведения о религии — в меню <kbd>^</kbd>.</p>
+</section>
+<section id="examples"><h2>3. Механики и примеры</h2>
+<article class="ability" id="ability-1">
+<h3>Ritual of Binding</h3>
+<p>Связывает надетый предмет с персонажем и даёт бонусы к трём указанным навыкам или группам; нужно доступное предложение.</p>
+
+<p class="example"><strong>Пример.</strong> Сначала зачаруй оружие, если хочешь его сохранить, а затем проклинай; слот сменного кольца лучше оставить свободным, если сопротивления ещё нестабильны.</p>
+</article>
+<article class="ability" id="ability-2">
+<h3>Shatter the Chains</h3>
+<p>Освобождает слот ценой уничтожения предмета.</p>
+
+<p class="example"><strong>Пример.</strong> Нашёл действительно более подходящий щит — учитывай и потерю старого, и снижение бонусов, пока новый не связан.</p>
+</article>
+<article class="ability" id="ability-3">
+<h3>Божественное восприятие</h3>
+<p>Сначала даёт сведения об угрозах, сокровищах и порталах, затем опознаёт вещи, раскрывает невидимое (в том числе выдаёт затаившихся shadow wraith), даёт ясность ума и показывает структуру подземелья.</p>
+
+<p class="example"><strong>Пример.</strong> Используй предупреждение об угрозе, чтобы выбрать другой вход, а не идти вслепую через единственный проход.</p>
+</article>
+</section>
+<section id="skill"><h2>4. Навыки и сила способностей</h2>
+<p>Invocations не нужен. Каждое предложение усиливает три навыка; навыки ближнего оружия и дальнего оружия по-прежнему идут группами. Перед выбором предмета проверь, что именно усилит ритуал.</p>
+</section>
+<section id="conduct"><h2>5. Религиозные ограничения</h2>
+<p>Связанный предмет обычно нельзя зачаровывать или модифицировать. Снять его можно только через Shatter the Chains: предмет будет уничтожен, а благочестие уменьшится.</p>
+</section>
+<section id="wrath"><h2>6. Наказание за отступничество</h2>
+<p>При уходе проклятые предметы разрушаются сразу. На время гнева навыки снижены, а враги продолжают охоту и не теряют тебя как обычно.</p>
+</section>
+<section id="sources"><h2>Источники</h2>
+<p>Справочник составлен для DCSS 0.35.0. Механики и числа в других версиях могут отличаться.</p>
+<ul class="sources">
+<li><a href="https://github.com/crawl/crawl/blob/0.35.0/crawl-ref/source/dat/descript/gods.txt">Внутриигровые описания богов</a> и <a href="https://github.com/crawl/crawl/blob/0.35.0/crawl-ref/source/dat/descript/ability.txt">описания способностей</a>.</li>
+<li><a href="https://github.com/crawl/crawl/blob/0.35.0/crawl-ref/source/religion.cc">Ранги и дары</a>, <a href="https://github.com/crawl/crawl/blob/0.35.0/crawl-ref/source/ability.cc">стоимость молитв</a>, <a href="https://github.com/crawl/crawl/blob/0.35.0/crawl-ref/source/god-conduct.cc">правила поведения</a> и <a href="https://github.com/crawl/crawl/blob/0.35.0/crawl-ref/source/god-wrath.cc">божественный гнев</a>.</li>
+<li><a href="https://github.com/crawl/crawl/blob/0.35.0/crawl-ref/source/rltiles/dngn/altars/ashenzari.png">Оригинальный тайл алтаря</a> · <a href="assets/altars/LICENSE.txt">заметка об игровых тайлах</a>.</li>
+</ul>
+</section>
+</main>
+</div>
+</body>
+</html>

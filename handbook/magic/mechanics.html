@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Механики магии — DCSS Handbook</title>
+  <script src="../theme.js"></script>
+  <link rel="stylesheet" href="../style.css">
+  <script src="mechanics.js" defer></script>
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+</head>
+<body>
+<a class="skip" href="#main">К основному содержанию</a>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand"><a class="brand-logo" href="../index.html" aria-label="DCSS Handbook — главная"><img class="brand-image brand-image-light" src="../assets/dcss-light.png" width="48" height="48" alt=""><img class="brand-image brand-image-dark" src="../assets/dcss-dark.png" width="48" height="48" alt=""></a><a class="brand-title" href="../index.html">DCSS Handbook</a><div class="brand-meta"><small>0.35.0</small><span class="theme-control"><button class="theme-toggle" type="button" aria-label="Переключить тему" aria-pressed="false" hidden></button><span class="theme-indicator" aria-hidden="true"><img class="theme-sun" src="../assets/sun.svg" alt=""><img class="theme-moon" src="../assets/moon.svg" alt=""></span></span></div></div>
+<nav class="section-tabs" aria-label="Разделы справочника"><a href="../gods.html">Пантеон</a><a href="index.html" aria-current="page">Магия</a></nav>
+<nav aria-label="Общие разделы магии"><h2>Общие разделы</h2><ul><li><a href="mechanics.html" aria-current="page">Механики магии</a></li></ul></nav>
+<nav aria-labelledby="toc"><h2 id="toc">Содержание</h2><ul>
+<li><a href="#casting">Применение заклинаний</a></li><li><a href="#spellcasting">Spellcasting</a></li><li><a href="#spell-power">Spell Power</a></li><li><a href="#power-calculator">Расчёт Spell Power</a></li><li><a href="#failure">Failure</a></li><li><a href="#failure-calculator">Расчёт Failure</a></li><li><a href="#power-cap">Power Cap</a></li><li><a href="#reading-formulas">Формулы урона</a></li><li><a href="#sources">Исходники</a></li>
+</ul></nav>
+<nav aria-label="Раздел магии"><h2>Раздел магии</h2><ul><li><a href="index.html">Все школы</a></li><li><a href="conjurations.html">Conjurations</a></li><li><a href="hexes.html">Hexes</a></li><li><a href="summonings.html">Summonings</a></li><li><a href="necromancy.html">Necromancy</a></li><li><a href="translocations.html">Translocations</a></li><li><a href="forgecraft.html">Forgecraft</a></li><li><a href="fire.html">Fire Magic</a></li><li><a href="ice.html">Ice Magic</a></li><li><a href="air.html">Air Magic</a></li><li><a href="earth.html">Earth Magic</a></li><li><a href="alchemy.html">Alchemy</a></li></ul></nav>
+</aside>
+<main id="main" tabindex="-1">
+<header class="hero"><figure><img src="assets/school-earth.png" width="64" height="64" alt=""><figcaption>DCSS 0.35.0</figcaption></figure><div><p class="eyebrow">Магия · общие механики</p><h1>Механики магии</h1><p class="epithet">Стоимость, сила, шанс провала и формулы</p></div></header>
+
+<section id="casting"><h2>Применение заклинаний</h2>
+<p><strong>Уровень заклинания</strong> — его сложность для изучения и число ячеек памяти, которое оно занимает. Уровень сам по себе не задаёт время произнесения. Он расходует столько же ячеек памяти, а изучение ограничено доступными слотами и уровнем персонажа. <strong>Стоимость MP</strong>, дальность, требования к цели и эффект хранятся отдельно для каждого заклинания. В обычном случае базовая стоимость MP равна уровню, но в игре она может измениться: подходящее Enkindled заклинание (если не применяется Divine Exegesis) стоит 0 MP; Efficient Magic и spellmotor уменьшают стоимость, не ниже 1; Brilliance округляет её половину вверх. В карточках справочника указана базовая стоимость без таких модификаторов.</p>
+<p>Обычное произнесение занимает действие персонажа; отдельные эффекты могут продолжаться после этого или сработать с задержкой. При успешном cast заклинание срабатывает; при неудачном броске Failure обычно теряются MP и ход, но эффект не срабатывает. Если проверка до броска прерывает применение (например, цель недоступна или игрок отменил предупреждение), потраченные MP возвращаются, ход не расходуется.</p>
+<p>Общие запреты на колдовство включают формы, в которых нельзя применять заклинания, подавление магии, берсерк, confusion и silence. У отдельных заклинаний есть дополнительные условия. Дальность и правила выбора цели тоже индивидуальны: «в пределах LOS» не означает, что любое заклинание выбирает только видимую цель или обязательно требует hostile target.</p>
+</section>
+
+<section id="spellcasting"><h2>Spellcasting</h2>
+<p>Spellcasting — общий магический навык. Он немного повышает success и Spell Power всех заклинаний, увеличивает запас MP и, для обычной системы memorisation, добавляет spell slots. Навыки школ работают отдельно и обычно сильнее влияют на заклинания своей школы: Spellcasting не заменяет Earth Magic, Conjurations и другие spell schools.</p>
+<p>В формулах Spell Power и Failure skill value Spellcasting добавляет <code class="formula">50 × Spellcasting</code> к средней силе навыков школ. В pre-polynomial части Failure один полный уровень Spellcasting уменьшает <code>chance</code> ровно на 3; затем действуют полином, modifiers и преобразование в отображаемую вероятность. Поэтому это не три процентных пункта итогового displayed Failure.</p>
+<p>Базовый лимит spell slots для обычной memorisation: <code class="formula">min(XL − 1 + floor(2 × Spellcasting), 99)</code>. Из него вычитается сумма уровней уже memorised заклинаний; уровень каждого равен его spell level. Изучение дополнительно требует, чтобы XL был не ниже уровня заклинания. Spellcasting 1 даёт два slots сверх базовых XL−1; в расчёте учитывается навык без временных бонусов. Максимальный skill level — 27.</p>
+<fieldset class="mechanics-form"><legend>Проверить spell slots</legend><div class="mechanics-fields">
+<label>Experience level <span class="value-control"><input id="slots-xl" type="number" min="1" max="27" step="1" value="10"><input id="slots-xl-slider" type="range" min="1" max="27" step="1" value="10"></span></label>
+<label>Spellcasting skill <span class="value-control"><input id="slots-spellcasting" type="number" min="0" max="27" step="0.005" value="5"><input id="slots-spellcasting-slider" type="range" min="0" max="27" step="0.005" value="5"></span></label>
+<label>Spell levels уже занято <span class="value-control"><input id="slots-used" type="number" min="0" max="99" step="1" value="0"><input id="slots-used-slider" type="range" min="0" max="99" step="1" value="0"></span></label>
+</div></fieldset>
+<div class="mechanics-result" aria-live="polite"><h3>Spell slots</h3><p id="spell-slots-result">Всего: 19 · свободно: 19</p></div>
+<p>Spellcasting также участвует в запасе MP. В базовой формуле он конкурирует с половиной Invocations: используется большая из величин, плюс ограниченная добавка, зависящая от XL. На итог влияют High/Low Magic, вид персонажа, форма, артефакты и другие модификаторы; у HP-casting персонажей обычный max MP равен 0. Поэтому MP прирост нельзя всегда считать как фиксированное число от одного Spellcasting.</p>
+<details><summary>Базовая формула максимального MP</summary><p>Внутренние skill values считаются в сотых: <code>C = you.skill(Spellcasting, 100)</code>, <code>I = floor(you.skill(Invocations, 100) / 2)</code>, <code>H = max(C, I)</code>. До внешних модификаторов: <code class="formula">floor((min(23×100, XL×100) + H + floor(min(8×100, H, XL×100)/2)) × (100 + 10×HighMagic − 10×LowMagic) / 10000)</code>. Затем прибавляются racial MP modifier и max-MP adjustments, предметы и бонус формы; Divine Vigor масштабирует результат, а antimagic weapon делит его на 3. HP-casting возвращает 0 вместо обычного MP расчёта. Spellcasting и Invocations здесь берутся без временных skill bonuses.</p></details>
+<p>Spellcasting не задаёт время произнесения и не уменьшает цену MP одного cast напрямую: MP cost указан у каждого заклинания отдельно. Повышение навыка улучшает силу и success, но не делает сам cast быстрее.</p>
+</section>
+
+<section id="spell-power"><h2>Spell Power</h2>
+<p><span lang="en">Spell Power</span> — численная сила, передаваемая заклинанию для расчёта его эффектов: урона, длительности, дальности, силы контроля или характеристик призыва. Это не шанс попадания, не процент успеха и не количество урона само по себе. Разные заклинания по-разному преобразуют одно и то же значение.</p>
+<p>В обычном расчёте сначала объединяются среднее значение навыков всех школ заклинания и Spellcasting. Skill value берётся с внутренним прогрессом, а не обязательно ровно с округлённой цифры в окне навыков. Результат умножается на Intelligence, затем последовательно применяются суммарный уровень enhancers, мутации и другие модификаторы. После diminishing-returns stepdown накладывается индивидуальный Power Cap; некоторые эффекты могут затем уменьшить силу ещё раз. Уровни школ влияют также на Failure, но enhancers увеличивают Spell Power, а не уменьшают Failure. Типичные enhancer-источники — специализация школ, Archmagi, Brilliance, Battle (в зависимости от поддержки заклинания), Jelly form и отдельные артефакты; суммирование ограничено −3…+3.</p>
+<p>Сила, используемая для конкретной формулы, — уже обработанное целое число. Порядок целочисленных делений имеет значение; поэтому нельзя переставлять множители или округлять только в конце. Перед spell-specific cap игра применяет diminishing-returns stepdown: <code class="formula">floor(stepdown_value(10 × power_centis, 50000, 50000, 150000, 200000) / 1000)</code>. В обычной шкале сила до 50 проходит без изменения; выше 50 дальнейший рост замедляется логарифмически.</p>
+</section>
+
+<section id="power-calculator"><h2>Расчёт Spell Power</h2>
+<p>Сдвиньте средний уровень навыков школ, используемых заклинанием; для одной школы это её навык, для нескольких — их среднее. Шаг бегунка 0,005. Игра использует внутренний прогресс навыков, который может быть точнее округлённого значения в окне персонажа. Остальные модификаторы также вводятся явно: это расчёт по заданному профилю, а не импорт персонажа.</p>
+<fieldset class="mechanics-form"><legend>Навыки и характеристики</legend><div class="mechanics-fields">
+<label>Средний навык школ <span class="value-control"><input id="power-schools" type="number" min="0" max="27" step="0.005" value="10"><input id="power-schools-slider" type="range" min="0" max="27" step="0.005" value="10"></span></label>
+<label>Spellcasting <span class="value-control"><input id="power-spellcasting" type="number" min="0" max="27" step="0.005" value="10"><input id="power-spellcasting-slider" type="range" min="0" max="27" step="0.005" value="10"></span></label>
+<label>Intelligence <span class="value-control"><input id="power-intelligence" type="number" min="0" max="99" step="1" value="10"><input id="power-intelligence-slider" type="range" min="0" max="99" step="1" value="10"></span></label>
+</div></fieldset>
+<fieldset class="mechanics-form"><legend>Модификаторы Spell Power</legend><div class="mechanics-fields">
+<label>Суммарный enhancer level (до −3…+3) <span class="value-control"><input id="power-enhancer" type="number" min="-3" max="3" step="1" value="0"><input id="power-enhancer-slider" type="range" min="-3" max="3" step="1" value="0"></span></label>
+<label>Wild Magic, уровень <span class="value-control"><input id="power-wild" type="number" min="0" max="3" step="1" value="0"><input id="power-wild-slider" type="range" min="0" max="3" step="1" value="0"></span></label>
+<label>Subdued Magic, уровень <span class="value-control"><input id="power-subdued" type="number" min="0" max="3" step="1" value="0"><input id="power-subdued-slider" type="range" min="0" max="3" step="1" value="0"></span></label>
+<label>Augmentation amount <span class="value-control"><input id="power-augmentation" type="number" min="0" max="3" step="1" value="0"><input id="power-augmentation-slider" type="range" min="0" max="3" step="1" value="0"></span></label>
+<label>Horror penalty (внутреннее значение) <span class="value-control"><input id="power-horror" type="number" min="0" max="100" step="1" value="0"><input id="power-horror-slider" type="range" min="0" max="100" step="1" value="0"></span></label>
+<label>Power Cap заклинания <span class="value-control"><input id="power-cap-input" type="number" min="0" max="200" step="1" value="0"><input id="power-cap-input-slider" type="range" min="0" max="200" step="1" value="0"></span><small>Введите cap выбранного заклинания; 0 означает отсутствие отдельного cap.</small></label>
+<label>Experience level <span class="value-control"><input id="power-xl" type="number" min="1" max="27" step="1" value="1"><input id="power-xl-slider" type="range" min="1" max="27" step="1" value="1"></span></label>
+<label>Armor skill (Command armour) <span class="value-control"><input id="power-armour-skill" type="number" min="0" max="27" step="0.005" value="0"><input id="power-armour-skill-slider" type="range" min="0" max="27" step="0.005" value="0"></span></label>
+<label>Claustrophobia: wall count <span class="value-control"><input id="power-walls" type="number" min="0" max="20" step="1" value="0"><input id="power-walls-slider" type="range" min="0" max="20" step="1" value="0"></span></label>
+</div><div class="mechanics-checks">
+<label><input id="power-divine-exegesis" type="checkbox"> Divine Exegesis</label>
+<label><input id="power-chaos-eisegesis" type="checkbox"> Chaos Eisegesis (особый расчёт)</label>
+<label><input id="power-enkindled" type="checkbox"> Enkindled spell (если доступно этому заклинанию)</label>
+<label><input id="power-command" type="checkbox"> Надета Command armour; spell относится к Summoning</label>
+<label><input id="power-crab" type="checkbox"> Fortress Crab form</label>
+<label><input id="power-diminished" type="checkbox"> Diminished Spells активен</label>
+</div></fieldset>
+<div class="mechanics-result" aria-live="polite"><h3>Результат</h3><p id="power-result">Spell Power: 25</p><ol id="power-steps"></ol></div>
+<details><summary>Что именно включает расчёт</summary><p>Enhancer level — итог от подходящих школ, экипировки, Brilliance, формы и других источников, уже ограниченный диапазоном −3…+3. К ним также относится Hana’s Scimitar, если выполнено условие по текущим MP. Spell Power не включает автоматически конкретные предметы: внесите итоговое значение сюда. Augmentation amount и Horror penalty — внутренние значения игры, не уровни мутаций. Для Command armour и Divine Exegesis важны указанные флажки. Расчёт использует обычные формулы DCSS 0.35.0; Chaos Eisegesis возвращает <code>15 + 5 × XL</code> отдельно от остальных модификаторов.</p></details>
+</section>
+
+<section id="failure"><h2>Failure: шанс неудачи</h2>
+<p>Игра сначала получает внутреннее целое <span lang="en">raw failure</span> от 0 до 100. Оно не является непосредственно отображаемым процентом. На базовую сложность влияют уровень заклинания, навыки школ, Spellcasting, Intelligence и penalty от брони/щита; затем применяется кубический полином. После него учитываются мутации, состояния, подходящие success-бонусы и Wizardry.</p>
+<p>Базовая часть формулы:</p>
+<p><code class="formula">chance = min(60 − floor(skill_power × 6 / 100) − 2 × Intelligence + armour_shield_penalty + level_difficulty, 400)</code></p>
+<p><code class="formula">skill_power = floor(average(school_skill × 200)) + floor(Spellcasting × 50)</code>. Значения <code>level_difficulty</code> для уровней 0–9: <code>0, 3, 15, 35, 70, 100, 150, 200, 260, 340</code>. Если заклинание Enkindled, penalty брони/щита не добавляется. Далее вычисляется <code class="formula">max(floor((((chance + 426) × chance + 82670) × chance + 7245398) / 262144), 0)</code>.</p>
+<p>К результату полинома прибавляется −2 за каждый уровень Subdued Magic, +4 за Wild Magic и Anti-Wizardry, +10 за Energy armour и +7 за Vertigo. Затем success-эффекты применяют общий целочисленный множитель к failure. Wizardry учитывается последним в этом множителе: одна единица даёт коэффициент <code>6/8</code>, две — <code>6/9</code> и так далее. Наконец, Enkindled меняет raw value на <code>floor(raw × 3 / 4) − 5</code>, а результат ограничивается диапазоном 0–100.</p>
+<p><strong>Показываемый процент</strong> — вероятность, вычисленная из трёх равномерных бросков <code>random2(101) + random2(101) + random2(100)</code>, сумма которых должна быть меньше <code>3 × raw failure</code>. Игра округляет её вниз, но для ненулевого raw value показывает минимум 1%. Поэтому видимые 1% не означают ровно один шанс из ста. При raw failure 0 провал невозможен; при 100 — гарантирован. Spell enhancers на Failure не влияют.</p>
+</section>
+
+<section id="failure-calculator"><h2>Расчёт Failure</h2>
+<p>Калькулятор использует общие значения навыков и Intelligence выше. Armour/Shield penalty рассчитывается из текущих Strength, ER экипировки, Armour/Shield skills и мутаций; навыки вводите с учётом временных бонусов. ER — encumbrance rating тела и щита в игровых единицах, 0 означает отсутствие предмета. Поле success multiplier — целый итоговый коэффициент <code>fail_reduce</code> от Vehumet, форм, типов брони и других применимых success-эффектов <em>до</em> Wizardry; без них он равен 100.</p>
+<fieldset class="mechanics-form"><legend>Входные данные Failure</legend><div class="mechanics-fields">
+<label>Spell level <span class="value-control"><input id="fail-level" type="number" min="1" max="9" step="1" value="1"><input id="fail-level-slider" type="range" min="1" max="9" step="1" value="1"></span></label>
+<label>Body Armour ER <span class="value-control"><input id="fail-body-er" type="number" min="0" max="40" step="1" value="0"><input id="fail-body-er-slider" type="range" min="0" max="40" step="1" value="0"></span></label>
+<label>Shield ER <span class="value-control"><input id="fail-shield-er" type="number" min="0" max="20" step="1" value="0"><input id="fail-shield-er-slider" type="range" min="0" max="20" step="1" value="0"></span></label>
+<label>Strength <span class="value-control"><input id="fail-strength" type="number" min="1" max="99" step="1" value="10"><input id="fail-strength-slider" type="range" min="1" max="99" step="1" value="10"></span></label>
+<label>Armour skill <span class="value-control"><input id="fail-armour-skill" type="number" min="0" max="27" step="0.005" value="0"><input id="fail-armour-skill-slider" type="range" min="0" max="27" step="0.005" value="0"></span></label>
+<label>Shields skill <span class="value-control"><input id="fail-shields-skill" type="number" min="0" max="27" step="0.005" value="0"><input id="fail-shields-skill-slider" type="range" min="0" max="27" step="0.005" value="0"></span></label>
+<label>Sturdy Frame, уровень <span class="value-control"><input id="fail-sturdy" type="number" min="0" max="3" step="1" value="0"><input id="fail-sturdy-slider" type="range" min="0" max="3" step="1" value="0"></span></label>
+<label>Уровни Subdued Magic <span class="value-control"><input id="fail-subdued" type="number" min="0" max="3" step="1" value="0"><input id="fail-subdued-slider" type="range" min="0" max="3" step="1" value="0"></span></label>
+<label>Уровни Wild Magic <span class="value-control"><input id="fail-wild" type="number" min="0" max="3" step="1" value="0"><input id="fail-wild-slider" type="range" min="0" max="3" step="1" value="0"></span></label>
+<label>Уровни Anti-Wizardry <span class="value-control"><input id="fail-anti" type="number" min="0" max="3" step="1" value="0"><input id="fail-anti-slider" type="range" min="0" max="3" step="1" value="0"></span></label>
+<label>Success multiplier до Wizardry (0–100) <span class="value-control"><input id="fail-reducer" type="number" min="0" max="100" step="1" value="100"><input id="fail-reducer-slider" type="range" min="0" max="100" step="1" value="100"></span></label>
+<label>Wizardry sources <span class="value-control"><input id="fail-wizardry" type="number" min="0" max="20" step="1" value="0"><input id="fail-wizardry-slider" type="range" min="0" max="20" step="1" value="0"></span></label>
+</div><div class="mechanics-checks">
+<label><input id="fail-energy" type="checkbox"> Energy armour</label>
+<label><input id="fail-vertigo" type="checkbox"> Vertigo активен</label>
+<label><input id="fail-enkindled" type="checkbox"> Enkindled spell (если доступно)</label>
+<label><input id="fail-runic" type="checkbox"> Runic Magic (уменьшает только body armour penalty)</label>
+</div></fieldset>
+<div class="mechanics-result" aria-live="polite"><h3>Результат</h3><p id="failure-result">Failure: 1%</p><ol id="failure-steps"></ol></div>
+<details><summary>Состав success multiplier</summary><p>Без бонусов значение равно 100. Например, подходящий passive Vehumet, Rime Yak для Ice, Sphinx для Hexes или Sun Scarab для Fire умножает его на <code>2/3</code> с целочисленным округлением вниз (100 → 66). Command armour для Summoning на каждом шаге умножает коэффициент на <code>180 / (180 + ArmourSkill×10)</code> с округлением вниз; в Fortress Crab этот шаг применяется дважды. Death armour для Necromancy и Resonance armour для Forgecraft дают 2/3 (или 4/9 в Fortress Crab). Особые Fire/Ice Dragon scales дают 3/4 (или 9/16 в Fortress Crab). При сочетании источников каждое деление округляется отдельно. Wizardry sources — кольца Wizardry, Big Brain уровня 3 и artefact Wizardry properties.</p></details>
+<details><summary>Формула Armour/Shield penalty и точность входных данных</summary><p>Сначала <code>body_base = max(0, BodyER − 2 × SturdyFrame)</code>. Игра вычисляет <code>body_adj = floor(2 × body_base² × (450 − ArmourSkill×10) × 100 / (5 × (Strength+3)) / 450)</code> и <code>shield_adj = floor(2 × ShieldER² × (270 − ShieldsSkill×10) × 100 / (25+5×Strength) / 270)</code>. Итог: <code>floor((19×body_adj + 19×shield_adj)/100)</code>; Runic Magic делит body-часть <code>19×body_adj</code> на 4 до сложения со shield-частью. Деление вниз выполняется на каждом целочисленном шаге. Эти выражения повторены калькулятором.</p><p>Формулы используют текущие Strength, ER, Armour/Shield skill (включая временные бонусы), Sturdy Frame и Runic Magic. Округлённые значения навыков или неверно переписанный ER могут слегка изменить результат. Success multiplier также вводится вручную; калькулятор применяет его вместе с Wizardry и остальными этапами точно.</p></details>
+</section>
+
+<section id="power-cap"><h2>Power Cap</h2>
+<p><span lang="en">Power Cap</span> — предел Spell Power, передаваемого конкретному заклинанию после общего stepdown. Он не ограничивает напрямую MP, уровень заклинания или итоговый урон. Если у заклинания cap 50, масштабируемая формула использует не больше 50 даже при более высоком расчётном Spell Power. Это останавливает рост именно эффекта, на который действует cap; оно не гарантирует, что все особенности заклинания уже максимальны.</p>
+<p>Например, Stone Arrow использует <code class="formula">3d(7 + floor(Spell Power / 8))</code> и имеет cap 50. После cap размер кости не вырастет выше 13. Защита цели, EV, AC и сопротивления применяются отдельно. У некоторых заклинаний поле cap отсутствует; другие эффекты могут включать дополнительные внутренние пределы.</p>
+</section>
+
+<section id="reading-formulas"><h2>Как читать формулы урона</h2>
+<p><code class="formula">3d13</code> — три независимые кости с результатами 1–13: суммарно 3–39, среднее 21. Это исходный бросок, а не гарантированный урон. Попадание, AC, сопротивления, уязвимость, тип цели и особенности взрыва могут изменить итог.</p>
+<p><code class="formula">floor(x / n)</code> означает целочисленное деление вниз. <code class="formula">div_rand_round(x, n)</code> округляет частное вверх с вероятностью, равной остатку деления, делённому на <code>n</code>. Например, <code>5 + div_rand_round(200, 3)</code> может дать размер кости 72 или 73.</p>
+<p><code class="formula">calc_dice(number, target_max, random=true)</code> делит заданное целевое значение на количество костей и случайно округляет общий размер кости. Поэтому реальные min/max броска могут не совпадать с простой записью NdM, а максимум броска иногда превышает <code>target_max</code>. Числа в карточке заклинания всегда нужно читать вместе с пояснением AC, EV и сопротивлений.</p>
+<p><a href="earth.html">Earth Magic</a> · <a href="forgecraft.html">Forgecraft</a>.</p>
+</section>
+
+<section id="sources"><h2>Исходники</h2>
+<p>Формулы сверены с исходниками DCSS 0.35.0, зафиксированными на коммите <code>c5371359e89cfeca8e81a352f17019da98ac79e1</code>.</p>
+<ul class="sources">
+<li><a href="https://github.com/crawl/crawl/blob/c5371359e89cfeca8e81a352f17019da98ac79e1/crawl-ref/source/dat/descript/skills.txt#L113-L128">Описание Spellcasting для игрока</a>; <a href="https://github.com/crawl/crawl/blob/c5371359e89cfeca8e81a352f17019da98ac79e1/crawl-ref/source/player.cc#L1535-L1560">общие и доступные spell slots</a>.</li>
+<li><a href="https://github.com/crawl/crawl/blob/c5371359e89cfeca8e81a352f17019da98ac79e1/crawl-ref/source/player.cc#L4520-L4568">Расчёт максимального MP</a>; <a href="https://github.com/crawl/crawl/blob/c5371359e89cfeca8e81a352f17019da98ac79e1/crawl-ref/source/defines.h#L143">максимальный уровень навыка 27</a>.</li>
+<li><a href="https://github.com/crawl/crawl/blob/c5371359e89cfeca8e81a352f17019da98ac79e1/crawl-ref/source/spl-cast.cc#L437-L618">Spell Power и raw Failure</a> — состав навыков, modifiers, stepdown, cap и порядок округления.</li>
+<li><a href="https://github.com/crawl/crawl/blob/c5371359e89cfeca8e81a352f17019da98ac79e1/crawl-ref/source/spl-cast.cc#L377-L424">Success modifiers и Wizardry</a>.</li>
+<li><a href="https://github.com/crawl/crawl/blob/c5371359e89cfeca8e81a352f17019da98ac79e1/crawl-ref/source/spl-cast.cc#L2942-L2974">Распределение бросков для видимого процента Failure</a> и <a href="https://github.com/crawl/crawl/blob/c5371359e89cfeca8e81a352f17019da98ac79e1/crawl-ref/source/spl-cast.cc#L3060-L3078">перевод raw failure в UI</a>.</li>
+<li><a href="https://github.com/crawl/crawl/blob/c5371359e89cfeca8e81a352f17019da98ac79e1/crawl-ref/source/player.cc#L2447-L2485">Armour/Shield penalty и источники Wizardry</a>; <a href="https://github.com/crawl/crawl/blob/c5371359e89cfeca8e81a352f17019da98ac79e1/crawl-ref/source/player.cc#L6475-L6524">формулы adjusted body armour и shield penalty</a>.</li>
+<li><a href="https://github.com/crawl/crawl/blob/c5371359e89cfeca8e81a352f17019da98ac79e1/crawl-ref/source/stepdown.cc#L40-L53">Общий stepdown</a>; <a href="https://github.com/crawl/crawl/blob/c5371359e89cfeca8e81a352f17019da98ac79e1/crawl-ref/source/spl-util.cc#L545-L574">стоимость MP и spell level</a>.</li>
+<li><a href="https://github.com/crawl/crawl/blob/c5371359e89cfeca8e81a352f17019da98ac79e1/crawl-ref/source/spl-cast.cc#L745-L790">Общие запреты на cast</a> и <a href="https://github.com/crawl/crawl/blob/c5371359e89cfeca8e81a352f17019da98ac79e1/crawl-ref/source/spl-cast.cc#L1040-L1120">оплата, refund и завершение действия</a>.</li>
+</ul>
+</section>
+</main>
+</div>
+</body>
+</html>

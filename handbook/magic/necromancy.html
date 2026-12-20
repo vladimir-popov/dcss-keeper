@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Necromancy — DCSS Handbook</title>
+  <script src="../theme.js"></script>
+  <link rel="stylesheet" href="../style.css">
+  <script src="necromancy.js" defer></script>
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+</head>
+<body>
+<a class="skip" href="#main">К основному содержанию</a>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand"><a class="brand-logo" href="../index.html" aria-label="DCSS Handbook — главная"><img class="brand-image brand-image-light" src="../assets/dcss-light.png" width="48" height="48" alt=""><img class="brand-image brand-image-dark" src="../assets/dcss-dark.png" width="48" height="48" alt=""></a><a class="brand-title" href="../index.html">DCSS Handbook</a><div class="brand-meta"><small>0.35.0</small><span class="theme-control"><button class="theme-toggle" type="button" aria-label="Переключить тему" aria-pressed="false" hidden></button><span class="theme-indicator" aria-hidden="true"><img class="theme-sun" src="../assets/sun.svg" alt=""><img class="theme-moon" src="../assets/moon.svg" alt=""></span></span></div></div>
+<nav class="section-tabs" aria-label="Разделы справочника"><a href="../gods.html">Пантеон</a><a href="index.html" aria-current="page">Магия</a></nav>
+<nav aria-label="Общие разделы магии"><h2>Общие разделы</h2><ul><li><a href="mechanics.html">Механики магии</a></li></ul></nav>
+<nav aria-labelledby="toc"><h2 id="toc">Содержание</h2><ul><li><a href="#school-about">Особенности школы</a></li><li><a href="#level-1-3">Уровни 1–3</a></li><li><a href="#level-4-6">Уровни 4–6</a></li><li><a href="#level-7-9">Уровни 7–9</a></li><li><a href="mechanics.html">Общие механики магии</a></li></ul></nav>
+<nav aria-label="Магические школы"><h2>Школы магии</h2><ul><li><a href="conjurations.html">Conjurations</a></li><li><a href="hexes.html">Hexes</a></li><li><a href="summonings.html">Summonings</a></li><li><a href="necromancy.html" aria-current="page">Necromancy</a></li><li><a href="translocations.html">Translocations</a></li><li><a href="forgecraft.html">Forgecraft</a></li><li><a href="fire.html">Fire Magic</a></li><li><a href="ice.html">Ice Magic</a></li><li><a href="air.html">Air Magic</a></li><li><a href="earth.html">Earth Magic</a></li><li><a href="alchemy.html">Alchemy</a></li></ul></nav>
+</aside>
+<main id="main" tabindex="-1">
+<header class="hero"><figure><img src="assets/school-necromancy.png" width="64" height="64" alt=""><figcaption>Necromancy</figcaption></figure><div><p class="eyebrow">Магия · DCSS 0.35.0</p><h1 lang="en">Necromancy</h1><p class="epithet">Жизнь, смерть и посмертные силы</p></div></header>
+<section id="school-about"><h2>Особенности школы</h2>
+<p>Necromancy охватывает нежить, призраков и другие посмертные эффекты, а также магию крови, ослабление врагов и защиту от смерти. Заклинания школы не сводятся к прямому урону: одни создают союзников или временные состояния, другие расходуют здоровье заклинателя либо требуют подходящей цели. Иммунитеты и ограничения определяются каждым эффектом отдельно.</p>
+<p>Каталог включает все 20 заклинаний с Necromancy среди школ, которые доступны в книгах игрока DCSS 0.35.0, включая мультишкольные. Базовая цена MP равна уровню заклинания; игровые эффекты могут её изменить. Power Cap и дальность указаны по метаданным игры: Power Cap показан только для заклинаний с ненулевым пределом, а дальность опущена, если стандартное значение не задано. См. <a href="mechanics.html">общие механики магии</a>.</p>
+</section>
+<div class="spell-tools">
+<label>Поиск <input id="spell-search" type="search" placeholder="Название заклинания" autocomplete="off"></label>
+<label>Уровень <select id="spell-level"><option value="all">Все</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option></select></label>
+<div class="filter-results"><p id="spell-count" class="muted" aria-live="polite">Показано 20 из 20 заклинаний</p><button id="filter-reset" class="filter-reset" type="button" hidden>Сбросить фильтры</button></div>
+</div>
+
+<section id="level-1-3" class="spell-band"><h2>Уровни 1–3</h2>
+<section id="level-1" class="spell-level"><h3>Уровень 1</h3>
+<article class="spell-card" data-level="1" data-name="kiss of death"><header class="spell-heading"><img src="assets/kiss_of_death.png" width="48" height="48" alt=""><div><h4 lang="en">Kiss of Death</h4><p class="muted">Уровень 1 · 1 MP · Necromancy / Conjurations · дальность 1 · Power Cap 25</p></div></header>
+<p>Призывает и искажает фрагмент сущности заклинателя, чтобы болезненно истощить выбранную жертву. Сам заклинатель также теряет здоровье; утрата постепенно восстанавливается с получением опыта.</p></article>
+<article class="spell-card" data-level="1" data-name="soul splinter"><header class="spell-heading"><img src="assets/necrotise.png" width="48" height="48" alt=""><div><h4 lang="en">Soul Splinter</h4><p class="muted">Уровень 1 · 1 MP · Necromancy · дальность 5 · Power Cap 25</p></div></header>
+<p>Пытается отделить от живой, демонической или святой цели фрагмент души, из которого появляется дух-искра. Искра нападает прежде всего на исходную цель, а та остаётся ослабленной, пока дух не исчезнет.</p></article>
+</section>
+<section id="level-2" class="spell-level"><h3>Уровень 2</h3>
+<article class="spell-card" data-level="2" data-name="grave claw"><header class="spell-heading"><img src="assets/grave_claw.png" width="48" height="48" alt=""><div><h4 lang="en">Grave Claw</h4><p class="muted">Уровень 2 · 2 MP · Necromancy · дальность 4 · Power Cap 50</p></div></header>
+<p>Пронзает выбранного врага осколками кости: заклинание не промахивается и ненадолго обездвиживает цель. Применение расходует накопленный запас смерти, который можно пополнять убийствами живых существ.</p></article>
+<article class="spell-card" data-level="2" data-name="sublimation of blood"><header class="spell-heading"><img src="assets/sublimation_of_blood.png" width="48" height="48" alt=""><div><h4 lang="en">Sublimation of Blood</h4><p class="muted">Уровень 2 · 2 MP · Necromancy · Power Cap 100</p></div></header>
+<p>Превращает часть крови заклинателя в магическую энергию. Процесс болезненный, но не может напрямую убить.</p></article>
+</section>
+<section id="level-3" class="spell-level"><h3>Уровень 3</h3>
+<article class="spell-card" data-level="3" data-name="fugue of the fallen"><header class="spell-heading"><img src="assets/fugue_of_the_fallen.png" width="48" height="48" alt=""><div><h4 lang="en">Fugue of the Fallen</h4><p class="muted">Уровень 3 · 3 MP · Necromancy · Power Cap 100</p></div></header>
+<p>Пока действует заклинание, убийства обычных врагов заклинателем и союзниками постепенно усиливают их ближние и дальние атаки. При максимальном усилении попадания дополнительно причиняют соседним врагам урон болью. Повторный каст сбрасывает накопленный эффект, а вой мёртвых может привлечь внимание.</p></article>
+<article class="spell-card" data-level="3" data-name="gloom"><header class="spell-heading"><img src="assets/gloom.png" width="48" height="48" alt=""><div><h4 lang="en">Gloom</h4><p class="muted">Уровень 3 · 3 MP · Necromancy / Hexes · дальность 2–3 · Power Cap 50</p></div></header>
+<p>Волна мрака может ненадолго ослепить ближайших живых, демонических и святых существ. Сильные враги могут устоять; Will не помогает сопротивляться этому эффекту.</p></article>
+<article class="spell-card" data-level="3" data-name="vampiric draining"><header class="spell-heading"><img src="assets/vampiric_draining.png" width="48" height="48" alt=""><div><h4 lang="en">Vampiric Draining</h4><p class="muted">Уровень 3 · 3 MP · Necromancy · дальность 1 · Power Cap 100</p></div></header>
+<p>Похищает жизненную силу у соседнего существа и передаёт её заклинателю. Для применения нужна подходящая живая цель рядом.</p></article>
+</section></section>
+
+<section id="level-4-6" class="spell-band"><h2>Уровни 4–6</h2>
+<section id="level-4" class="spell-level"><h3>Уровень 4</h3>
+<article class="spell-card" data-level="4" data-name="anguish"><header class="spell-heading"><img src="assets/anguish.png" width="48" height="48" alt=""><div><h4 lang="en">Anguish</h4><p class="muted">Уровень 4 · 4 MP · Necromancy / Hexes · дальность LOS · Power Cap 200</p></div></header>
+<p>Поражённые враги получают часть урона, который сами наносят. Сильная воля позволяет сопротивляться; бездумные существа не подвержены эффекту.</p></article>
+<article class="spell-card" data-level="4" data-name="animate dead"><header class="spell-heading"><img src="assets/animate_dead.png" width="48" height="48" alt=""><div><h4 lang="en">Animate Dead</h4><p class="muted">Уровень 4 · 4 MP · Necromancy · Power Cap 100</p></div></header>
+<p>На время поднимает в виде зомби живых существ, убитых заклинателем. Повторный каст уничтожает поднятых зомби; они также исчезают при уходе с этажа.</p></article>
+<article class="spell-card" data-level="4" data-name="cigotuvi's putrefaction"><header class="spell-heading"><img src="assets/corpse_rot.png" width="48" height="48" alt=""><div><h4 lang="en">Cigotuvi's Putrefaction</h4><p class="muted">Уровень 4 · 4 MP · Necromancy / Air Magic · дальность 5 · Power Cap 100</p></div></header>
+<p>На несколько ходов превращает раны подходящей живой цели в облака миазмов, способные замедлять и сильно отравлять живых. Нельзя наложить на нежить или на живую цель без тяжёлых ран; здоровье заклинателя временно истощается. Воздушные потоки препятствуют образованию облака на клетке заклинателя, но не защищают его от облаков в других местах.</p></article>
+<article class="spell-card" data-level="4" data-name="dispel undead"><header class="spell-heading"><img src="assets/dispel_undead.png" width="48" height="48" alt=""><div><h4 lang="en">Dispel Undead</h4><p class="muted">Уровень 4 · 4 MP · Necromancy · дальность 1 · Power Cap 100</p></div></header>
+<p>Сильно повреждает соседнее существо-нежить. Заклинание действует только на подходящую неживую цель в ближнем радиусе.</p></article>
+<article class="spell-card" data-level="4" data-name="martyr's knell"><header class="spell-heading"><img src="assets/martyrs_knell.png" width="48" height="48" alt=""><div><h4 lang="en">Martyr's Knell</h4><p class="muted">Уровень 4 · 4 MP · Necromancy / Summoning · Power Cap 100</p></div></header>
+<p>Призывает душу мученика, которая временно принимает на себя часть урона, предназначенного союзникам. Если её убить, она становится призраком, накладывающим на врагов иллюзорные раны; те исчезают вместе с призраком, если врагов не убить раньше.</p></article>
+</section>
+<section id="level-5" class="spell-level"><h3>Уровень 5</h3>
+<article class="spell-card" data-level="5" data-name="borgnjor's vile clutch"><header class="spell-heading"><img src="assets/borgnjors_vile_clutch.png" width="48" height="48" alt=""><div><h4 lang="en">Borgnjor's Vile Clutch</h4><p class="muted">Уровень 5 · 5 MP · Necromancy / Earth Magic · дальность 6 · Power Cap 200</p></div></header>
+<p>Поднимает из земли руки, которые хватают и сдавливают врагов в области выбранной клетки. Захваченные цели удерживаются, пока не вырвутся или эффект не закончится.</p></article>
+<article class="spell-card" data-level="5" data-name="curse of agony"><header class="spell-heading"><img src="assets/agony.png" width="48" height="48" alt=""><div><h4 lang="en">Curse of Agony</h4><p class="muted">Уровень 5 · 5 MP · Necromancy · дальность 4 · Power Cap 100</p></div></header>
+<p>Проклинает врага: его оставшееся здоровье сокращается вдвое после каждого из двух следующих успешных melee-попаданий заклинателя.</p></article>
+</section>
+<section id="level-6" class="spell-level"><h3>Уровень 6</h3>
+<article class="spell-card" data-level="6" data-name="death channel"><header class="spell-heading"><img src="assets/death_channel.png" width="48" height="48" alt=""><div><h4 lang="en">Death Channel</h4><p class="muted">Уровень 6 · 6 MP · Necromancy · Power Cap 200</p></div></header>
+<p>Пока действует заклинание, души убитых живых, демонических и святых существ становятся призраками, сражающимися на стороне заклинателя.</p></article>
+</section></section>
+
+<section id="level-7-9" class="spell-band"><h2>Уровни 7–9</h2>
+<section id="level-7" class="spell-level"><h3>Уровень 7</h3>
+<article class="spell-card" data-level="7" data-name="haunt"><header class="spell-heading"><img src="assets/haunt.png" width="48" height="48" alt=""><div><h4 lang="en">Haunt</h4><p class="muted">Уровень 7 · 7 MP · Necromancy / Summoning · дальность LOS · Power Cap 200</p></div></header>
+<p>Призывает призраков к выбранной цели. Они преследуют только её и быстро исчезают после её смерти; более высокая сила заклинания позволяет призвать больше духов.</p></article>
+<article class="spell-card" data-level="7" data-name="rimeblight"><header class="spell-heading"><img src="assets/rimeblight.png" width="48" height="48" alt=""><div><h4 lang="en">Rimeblight</h4><p class="muted">Уровень 7 · 7 MP · Necromancy / Ice Magic · дальность 5 · Power Cap 200</p></div></header>
+<p>Накладывает на цель ледяную чуму, которая наносит холодный урон, игнорирующий AC, затем выпускает осколки по соседним существам и может распространиться после смерти носителя. Для живых, святых и демонических существ чума особенно губительна и оставляет после смерти столб льда.</p></article>
+</section>
+<section id="level-8" class="spell-level"><h3>Уровень 8</h3>
+<article class="spell-card" data-level="8" data-name="borgnjor's revivification"><header class="spell-heading"><img src="assets/borgnjors_revivification.png" width="48" height="48" alt=""><div><h4 lang="en">Borgnjor's Revivification</h4><p class="muted">Уровень 8 · 8 MP · Necromancy · Power Cap 200</p></div></header>
+<p>Мгновенно исцеляет все раны заклинателя, но навсегда снижает его максимальное здоровье. Может отменить Death's Door, ненадолго парализовав заклинателя; не действует на нежить.</p></article>
+<article class="spell-card" data-level="8" data-name="infestation"><header class="spell-heading"><img src="assets/infestation.png" width="48" height="48" alt=""><div><h4 lang="en">Infestation</h4><p class="muted">Уровень 8 · 8 MP · Necromancy · дальность LOS · Power Cap 200</p></div></header>
+<p>Заражает выбранных существ роем скарабеев на срок, зависящий от силы заклинания. Когда заражённое существо погибает, из него появляются смертоносные жуки.</p></article>
+</section>
+<section id="level-9" class="spell-level"><h3>Уровень 9</h3>
+<article class="spell-card" data-level="9" data-name="death's door"><header class="spell-heading"><img src="assets/deaths_door.png" width="48" height="48" alt=""><div><h4 lang="en">Death's Door</h4><p class="muted">Уровень 9 · 9 MP · Necromancy · Power Cap 200</p></div></header>
+<p>На короткое время почти защищает заклинателя от вреда, но оставляет его при смерти. Исцеление в этот период не действует; перед окончанием эффекта игра предупреждает. После завершения заклинание нельзя сразу применить повторно, а на уже неживых оно не действует.</p></article>
+</section></section>
+
+<details id="sources"><summary>Проверенные источники DCSS 0.35.0</summary><p>Список, школы, уровни, дальность, Power Caps и tile keys сверены с <a href="https://github.com/crawl/crawl/blob/c5371359e89cfeca8e81a352f17019da98ac79e1/crawl-ref/source/spl-data.h">spell metadata</a>; доступность в книгах — с <a href="https://github.com/crawl/crawl/blob/c5371359e89cfeca8e81a352f17019da98ac79e1/crawl-ref/source/book-data.h">player book templates</a>. Базовая стоимость MP равна уровню по <a href="https://github.com/crawl/crawl/blob/c5371359e89cfeca8e81a352f17019da98ac79e1/crawl-ref/source/spl-util.cc#L545-L569">spell_mana</a>. Описания эффектов сверены с <a href="https://github.com/crawl/crawl/blob/c5371359e89cfeca8e81a352f17019da98ac79e1/crawl-ref/source/dat/descript/spells.txt">player-facing spell descriptions</a> pinned commit <code>c5371359e89cfeca8e81a352f17019da98ac79e1</code>.</p></details>
+</main>
+</div>
+</body>
+</html>

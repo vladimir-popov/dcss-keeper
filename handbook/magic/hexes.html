@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hexes — DCSS Handbook</title>
+  <script src="../theme.js"></script>
+  <link rel="stylesheet" href="../style.css">
+  <script src="hexes.js" defer></script>
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+</head>
+<body>
+<a class="skip" href="#main">К основному содержанию</a>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand"><a class="brand-logo" href="../index.html" aria-label="DCSS Handbook — главная"><img class="brand-image brand-image-light" src="../assets/dcss-light.png" width="48" height="48" alt=""><img class="brand-image brand-image-dark" src="../assets/dcss-dark.png" width="48" height="48" alt=""></a><a class="brand-title" href="../index.html">DCSS Handbook</a><div class="brand-meta"><small>0.35.0</small><span class="theme-control"><button class="theme-toggle" type="button" aria-label="Переключить тему" aria-pressed="false" hidden></button><span class="theme-indicator" aria-hidden="true"><img class="theme-sun" src="../assets/sun.svg" alt=""><img class="theme-moon" src="../assets/moon.svg" alt=""></span></span></div></div>
+<nav class="section-tabs" aria-label="Разделы справочника"><a href="../gods.html">Пантеон</a><a href="index.html" aria-current="page">Магия</a></nav>
+<nav aria-label="Общие разделы магии"><h2>Общие разделы</h2><ul><li><a href="mechanics.html">Механики магии</a></li></ul></nav>
+<nav aria-labelledby="toc"><h2 id="toc">Содержание</h2><ul><li><a href="#school-about">Особенности школы</a></li><li><a href="#level-1-3">Уровни 1–3</a></li><li><a href="#level-4-6">Уровни 4–6</a></li><li><a href="#level-7-9">Уровни 7–9</a></li><li><a href="mechanics.html">Общие механики магии</a></li></ul></nav>
+<nav aria-label="Магические школы"><h2>Школы магии</h2><ul><li><a href="conjurations.html">Conjurations</a></li><li><a href="hexes.html" aria-current="page">Hexes</a></li><li><a href="summonings.html">Summonings</a></li><li><a href="necromancy.html">Necromancy</a></li><li><a href="translocations.html">Translocations</a></li><li><a href="forgecraft.html">Forgecraft</a></li><li><a href="fire.html">Fire Magic</a></li><li><a href="ice.html">Ice Magic</a></li><li><a href="air.html">Air Magic</a></li><li><a href="earth.html">Earth Magic</a></li><li><a href="alchemy.html">Alchemy</a></li></ul></nav>
+</aside>
+<main id="main" tabindex="-1">
+<header class="hero"><figure><img src="assets/school-hexes.png" width="64" height="64" alt=""><figcaption>Hexes</figcaption></figure><div><p class="eyebrow">Магия · DCSS 0.35.0</p><h1 lang="en">Hexes</h1><p class="epithet">Чары, проклятия и подавление врагов</p></div></header>
+<section id="school-about"><h2>Особенности школы</h2>
+<p>Hexes ослабляет врагов, накладывая состояния и чары, которые меняют их действия, восприятие или уязвимость. У многих эффектов есть ограничения по типу существа и проверка Will; другие работают иначе и зависят от позиции, экипированного оружия или уже наложенных enchantments. Заклинания со школой Hexes не всегда являются обычными проверками Will.</p>
+<p>Каталог включает все 18 заклинаний с Hexes среди школ, доступных в книгах игрока DCSS 0.35.0, включая мультишкольные. Базовая цена MP равна уровню заклинания; игровые эффекты могут её изменить. Power Cap указан только для заклинаний с ненулевым пределом, а дальность — когда она задана в spell metadata. Общие правила Spell Power и Failure собраны в <a href="mechanics.html">механиках магии</a>.</p>
+</section>
+<div class="spell-tools">
+<label>Поиск <input id="spell-search" type="search" placeholder="Название заклинания" autocomplete="off"></label>
+<label>Уровень <select id="spell-level"><option value="all">Все</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option></select></label>
+<div class="filter-results"><p id="spell-count" class="muted" aria-live="polite">Показано 18 из 18 заклинаний</p><button id="filter-reset" class="filter-reset" type="button" hidden>Сбросить фильтры</button></div>
+</div>
+
+<section id="level-1-3" class="spell-band"><h2>Уровни 1–3</h2>
+<section id="level-1" class="spell-level"><h3>Уровень 1</h3>
+<article class="spell-card" data-level="1" data-name="slow"><header class="spell-heading"><img src="assets/slow.png" width="48" height="48" alt=""><div><h4 lang="en">Slow</h4><p class="muted">Уровень 1 · 1 MP · Hexes · дальность LOS · Power Cap 25</p></div></header>
+<p>Замедляет действия выбранного существа. Эффект чар меняет темп врага, а не наносит непосредственный урон.</p></article>
+</section>
+<section id="level-2" class="spell-level"><h3>Уровень 2</h3>
+<article class="spell-card" data-level="2" data-name="ensorcelled hibernation"><header class="spell-heading"><img src="assets/ensorcelled_hibernation.png" width="48" height="48" alt=""><div><h4 lang="en">Ensorcelled Hibernation</h4><p class="muted">Уровень 2 · 2 MP · Hexes / Ice Magic · дальность LOS · Power Cap 50</p></div></header>
+<p>Замедляет метаболизм цели и погружает её в спячку. После пробуждения цель некоторое время нельзя усыпить снова; устойчивые к холоду существа невосприимчивы.</p></article>
+<article class="spell-card" data-level="2" data-name="jinxbite"><header class="spell-heading"><img src="assets/jinxbite.png" width="48" height="48" alt=""><div><h4 lang="en">Jinxbite</h4><p class="muted">Уровень 2 · 2 MP · Hexes · Power Cap 50</p></div></header>
+<p>Призывает духов-проказников, которые поддерживают атаки заклинателя. Если жертва не сопротивляется их воле, духи наносят ей небольшой урон и истощают её; они быстро уходят, когда уязвимых целей не остаётся. Каст временно снижает Will заклинателя и не срабатывает, если рядом нет подходящей видимой цели.</p></article>
+</section>
+<section id="level-3" class="spell-level"><h3>Уровень 3</h3>
+<article class="spell-card" data-level="3" data-name="confusing touch"><header class="spell-heading"><img src="assets/confusing_touch.png" width="48" height="48" alt=""><div><h4 lang="en">Confusing Touch</h4><p class="muted">Уровень 3 · 3 MP · Hexes · Power Cap 100</p></div></header>
+<p>Зачаровывает ведущую руку заклинателя: прикосновение может сбить монстра с толку. Пока заклинание пытается коснуться существа, melee-атаки не наносят ему урон.</p></article>
+<article class="spell-card" data-level="3" data-name="gloom"><header class="spell-heading"><img src="assets/gloom.png" width="48" height="48" alt=""><div><h4 lang="en">Gloom</h4><p class="muted">Уровень 3 · 3 MP · Hexes / Necromancy · дальность 2–3 · Power Cap 50</p></div></header>
+<p>Волна мрака пытается погасить свет вокруг существ. Живые, демонические и святые враги могут ненадолго ослепнуть и потерять ориентацию. Will не защищает от эффекта, но более сильные существа способны ему противостоять.</p></article>
+<article class="spell-card" data-level="3" data-name="inner flame"><header class="spell-heading"><img src="assets/inner_flame.png" width="48" height="48" alt=""><div><h4 lang="en">Inner Flame</h4><p class="muted">Уровень 3 · 3 MP · Hexes / Fire Magic · дальность LOS · Power Cap 100</p></div></header>
+<p>Наполняет врага огнём. Попадания могут высвободить пламя, а смерть цели вызывает взрыв; его размер зависит от размера существа.</p></article>
+<article class="spell-card" data-level="3" data-name="sigil of binding"><header class="spell-heading"><img src="assets/sigil_of_binding.png" width="48" height="48" alt=""><div><h4 lang="en">Sigil of Binding</h4><p class="muted">Уровень 3 · 3 MP · Hexes · Power Cap 100</p></div></header>
+<p>Создаёт рядом два знака. Существо, наступившее на знак, может действовать и уклоняться, но не может уйти; после освобождения его скорость передвижения временно возрастает. Swiftness даёт иммунитет к связыванию. Одновременно поддерживается один набор знаков; если они покинут поле зрения, то исчезнут раньше.</p></article>
+<article class="spell-card" data-level="3" data-name="tukima's dance"><header class="spell-heading"><img src="assets/tukimas_dance.png" width="48" height="48" alt=""><div><h4 lang="en">Tukima's Dance</h4><p class="muted">Уровень 3 · 3 MP · Hexes · дальность LOS · Power Cap 100</p></div></header>
+<p>Оживляет оружие выбранного врага, вырывая его из рук и заставляя атаковать прежнего владельца. После смерти цели оружие вскоре падает на землю. Некоторые мощные именные артефакты нельзя оживить; свойства оружия, требующие Evocations, не действуют.</p></article>
+</section></section>
+
+<section id="level-4-6" class="spell-band"><h2>Уровни 4–6</h2>
+<section id="level-4" class="spell-level"><h3>Уровень 4</h3>
+<article class="spell-card" data-level="4" data-name="anguish"><header class="spell-heading"><img src="assets/anguish.png" width="48" height="48" alt=""><div><h4 lang="en">Anguish</h4><p class="muted">Уровень 4 · 4 MP · Hexes / Necromancy · дальность LOS · Power Cap 200</p></div></header>
+<p>Ближайшие враги получают эффект, отражающий на них весь наносимый ими урон. Существа с сильной волей могут сопротивляться; безмозглые существа не подвержены эффекту.</p></article>
+<article class="spell-card" data-level="4" data-name="cause fear"><header class="spell-heading"><img src="assets/cause_fear.png" width="48" height="48" alt=""><div><h4 lang="en">Cause Fear</h4><p class="muted">Уровень 4 · 4 MP · Hexes · дальность LOS · Power Cap 200</p></div></header>
+<p>Внушает страх существам поблизости: они не могут приблизиться и иногда не атакуют в ближнем бою. Страх прекращается, когда цель выходит из поля зрения заклинателя.</p></article>
+<article class="spell-card" data-level="4" data-name="dimensional bullseye"><header class="spell-heading"><img src="assets/portal_projectile.png" width="48" height="48" alt=""><div><h4 lang="en">Dimensional Bullseye</h4><p class="muted">Уровень 4 · 4 MP · Hexes / Translocations · дальность LOS · Power Cap 200</p></div></header>
+<p>Связывает оружие заклинателя с выбранной целью. Выстрел или бросок в другого врага телепортирует снаряд к связанной цели; сила заклинания повышает точность таких атак.</p></article>
+</section>
+<section id="level-5" class="spell-level"><h3>Уровень 5</h3>
+<article class="spell-card" data-level="5" data-name="metabolic englaciation"><header class="spell-heading"><img src="assets/metabolic_englaciation.png" width="48" height="48" alt=""><div><h4 lang="en">Metabolic Englaciation</h4><p class="muted">Уровень 5 · 5 MP · Hexes / Ice Magic · дальность LOS · Power Cap 200</p></div></header>
+<p>Замедляет находящихся поблизости существ, если они не устойчивы к холоду. Хладнокровные существа замедляются сильнее, а более крепкие — на более короткое время.</p></article>
+<article class="spell-card" data-level="5" data-name="silence"><header class="spell-heading"><img src="assets/silence.png" width="48" height="48" alt=""><div><h4 lang="en">Silence</h4><p class="muted">Уровень 5 · 5 MP · Hexes / Air Magic · Power Cap 200</p></div></header>
+<p>Подавляет звуки вокруг заклинателя: поблизости нельзя читать свитки, колдовать, использовать божественные способности или кричать. Некоторые врождённые магические и особые способности монстров сохраняются. Область сначала зависит от силы заклинания, затем сокращается со временем.</p></article>
+<article class="spell-card" data-level="5" data-name="summon mana viper"><header class="spell-heading"><img src="assets/summon_mana_viper.png" width="48" height="48" alt=""><div><h4 lang="en">Summon Mana Viper</h4><p class="muted">Уровень 5 · 5 MP · Hexes / Summoning · Power Cap 100</p></div></header>
+<p>Призывает змею, чей укус быстро истощает магические резервы почти любого врага. Более высокая сила заклинания усиливает антимагическое воздействие укуса.</p></article>
+<article class="spell-card" data-level="5" data-name="yara's violent unravelling"><header class="spell-heading"><img src="assets/violent_unravelling.png" width="48" height="48" alt=""><div><h4 lang="en">Yara's Violent Unravelling</h4><p class="muted">Уровень 5 · 5 MP · Hexes / Alchemy · дальность LOS · Power Cap 200</p></div></header>
+<p>Если на цели есть магические чары или проклятия, разрушает их, превращая в выброс мутагенного излучения. Цель и соседи получают взрывной урон и сильное уродование, которое ослабляет их и снижает броню. Призванные существа особенно уязвимы: снятие связывающей их магии изгоняет их. Заклинатель получает магическое загрязнение; несколько применений могут сделать его опасным.</p></article>
+</section></section>
+
+<section id="level-7-9" class="spell-band"><h2>Уровни 7–9</h2>
+<section id="level-7" class="spell-level"><h3>Уровень 7</h3>
+<article class="spell-card" data-level="7" data-name="enfeeble"><header class="spell-heading"><img src="assets/enfeeble.png" width="48" height="48" alt=""><div><h4 lang="en">Enfeeble</h4><p class="muted">Уровень 7 · 7 MP · Hexes · дальность LOS · Power Cap 200</p></div></header>
+<p>Поражает врага злокачественной энергией, неотвратимо ослабляя его melee-атаки и снижая силу заклинаний. Если цель не выдержит проклятие, она также теряет ориентацию и слепнет — даже если у неё нет зрения.</p></article>
+<article class="spell-card" data-level="7" data-name="sphinx sisters"><header class="spell-heading"><img src="assets/sphinx_sisters.png" width="48" height="48" alt=""><div><h4 lang="en">Sphinx Sisters</h4><p class="muted">Уровень 7 · 7 MP · Hexes / Summoning · Power Cap 200</p></div></header>
+<p>Призывает двух сестёр-сфинксов: стража и налётчика. Они ослабляют врагов чарами и атакуют сильными порывами ветра. Более высокая сила заклинания повышает их выносливость и мощь заклинаний.</p></article>
+</section>
+<section id="level-8" class="spell-level"><h3>Уровень 8</h3>
+<article class="spell-card" data-level="8" data-name="discord"><header class="spell-heading"><img src="assets/discord.png" width="48" height="48" alt=""><div><h4 lang="en">Discord</h4><p class="muted">Уровень 8 · 8 MP · Hexes · дальность LOS · Power Cap 200</p></div></header>
+<p>Вводит ближайших существ в яростное безумие: они с большой силой и скоростью атакуют всё вокруг. Под действием Discord враги могут нападать друг на друга и на союзников заклинателя.</p></article>
+</section></section>
+
+<details id="sources"><summary>Проверенные источники DCSS 0.35.0</summary><p>Список, школы, уровни, дальность, Power Caps и tile keys сверены с <a href="https://github.com/crawl/crawl/blob/c5371359e89cfeca8e81a352f17019da98ac79e1/crawl-ref/source/spl-data.h">spell metadata</a>; доступность в книгах — с <a href="https://github.com/crawl/crawl/blob/c5371359e89cfeca8e81a352f17019da98ac79e1/crawl-ref/source/book-data.h">player book templates</a>. Базовая цена MP равна уровню заклинания по <a href="https://github.com/crawl/crawl/blob/c5371359e89cfeca8e81a352f17019da98ac79e1/crawl-ref/source/spl-util.cc#L545-L569">spell_mana</a>. Описания эффектов сверены с <a href="https://github.com/crawl/crawl/blob/c5371359e89cfeca8e81a352f17019da98ac79e1/crawl-ref/source/dat/descript/spells.txt">описаниями заклинаний</a> закреплённого коммита <code>c5371359e89cfeca8e81a352f17019da98ac79e1</code>.</p></details>
+</main>
+</div>
+</body>
+</html>

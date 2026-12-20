@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forgecraft — DCSS Handbook</title>
+  <script src="../theme.js"></script>
+  <link rel="stylesheet" href="../style.css">
+  <script src="forgecraft.js" defer></script>
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+</head>
+<body>
+<a class="skip" href="#main">К основному содержанию</a>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand"><a class="brand-logo" href="../index.html" aria-label="DCSS Handbook — главная"><img class="brand-image brand-image-light" src="../assets/dcss-light.png" width="48" height="48" alt=""><img class="brand-image brand-image-dark" src="../assets/dcss-dark.png" width="48" height="48" alt=""></a><a class="brand-title" href="../index.html">DCSS Handbook</a><div class="brand-meta"><small>0.35.0</small><span class="theme-control"><button class="theme-toggle" type="button" aria-label="Переключить тему" aria-pressed="false" hidden></button><span class="theme-indicator" aria-hidden="true"><img class="theme-sun" src="../assets/sun.svg" alt=""><img class="theme-moon" src="../assets/moon.svg" alt=""></span></span></div></div>
+<nav class="section-tabs" aria-label="Разделы справочника"><a href="../gods.html">Пантеон</a><a href="index.html" aria-current="page">Магия</a></nav>
+<nav aria-label="Общие разделы магии"><h2>Общие разделы</h2><ul><li><a href="mechanics.html">Механики магии</a></li></ul></nav>
+<nav aria-labelledby="toc"><h2 id="toc">Содержание</h2><ul><li><a href="#school-about">Особенности школы</a></li><li><a href="#level-1-3">Уровни 1–3</a></li><li><a href="#level-4-6">Уровни 4–6</a></li><li><a href="#level-7-9">Уровни 7–9</a></li><li><a href="mechanics.html">Общие механики магии</a></li></ul></nav>
+<nav aria-label="Магические школы"><h2>Школы магии</h2><ul><li><a href="conjurations.html">Conjurations</a></li><li><a href="hexes.html">Hexes</a></li><li><a href="summonings.html">Summonings</a></li><li><a href="necromancy.html">Necromancy</a></li><li><a href="translocations.html">Translocations</a></li><li><a href="forgecraft.html" aria-current="page">Forgecraft</a></li><li><a href="fire.html">Fire Magic</a></li><li><a href="ice.html">Ice Magic</a></li><li><a href="air.html">Air Magic</a></li><li><a href="earth.html">Earth Magic</a></li><li><a href="alchemy.html">Alchemy</a></li></ul></nav>
+</aside>
+<main id="main" tabindex="-1">
+<header class="hero"><figure><img src="assets/school-forgecraft.png" width="64" height="64" alt=""><figcaption>Forgecraft</figcaption></figure><div><p class="eyebrow">Магия · DCSS 0.35.0</p><h1 lang="en">Forgecraft</h1><p class="epithet">Магия механизмов и боевых конструкций</p></div></header>
+<section id="school-about"><h2>Особенности школы</h2>
+<p>Forgecraft создаёт автономные механизмы, защитников и оружие, а также усиливает уже призванные конструкции. Одни заклинания атакуют сразу, другие оставляют на поле боя устройства, чья польза зависит от позиции, времени и доступных целей. Несколько заклинаний относятся также к другим школам; в карточках перечислены игровые школы и метаданные DCSS 0.35.0.</p>
+<p>Базовая стоимость MP обычно равна уровню заклинания; игровые эффекты могут её изменить. Power Cap ограничивает Spell Power для конкретного заклинания. Дальность показана там, где она задана в метаданных игры; у заклинаний без стандартной дальности поле опущено. <a href="mechanics.html">Общие механики магии</a> объясняют Spell Power, Failure и стоимость применения.</p>
+</section>
+<div class="spell-tools">
+<label>Поиск <input id="spell-search" type="search" placeholder="Название заклинания" autocomplete="off"></label>
+<label>Уровень <select id="spell-level"><option value="all">Все</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option></select></label>
+<div class="filter-results"><p id="spell-count" class="muted" aria-live="polite">Показано 19 из 19 заклинаний</p><button id="filter-reset" class="filter-reset" type="button" hidden>Сбросить фильтры</button></div>
+</div>
+
+<section id="level-1-3" class="spell-band"><h2>Уровни 1–3</h2>
+<section id="level-1" class="spell-level"><h3>Уровень 1</h3>
+<article class="spell-card" data-level="1" data-name="kinetic grapnel"><header class="spell-heading"><img src="assets/kinetic_grapnel.png" width="48" height="48" alt=""><div><h4 lang="en">Kinetic Grapnel</h4><p class="muted">Уровень 1 · 1 MP · Forgecraft · дальность 4 · Power Cap 25</p></div></header>
+<p>Обвивает melee-оружие кинетической нитью и запускает его в выбранного врага. Если атака попадает и наносит урон, следующая melee-атака по этой цели получает идеальную точность и небольшой бонус к урону.</p></article>
+</section>
+<section id="level-2" class="spell-level"><h3>Уровень 2</h3>
+<article class="spell-card" data-level="2" data-name="construct spike launcher"><header class="spell-heading"><img src="assets/construct_spike_launcher.png" width="48" height="48" alt=""><div><h4 lang="en">Construct Spike Launcher</h4><p class="muted">Уровень 2 · 2 MP · Forgecraft · Power Cap 50</p></div></header>
+<p>Устанавливает в подходящую соседнюю стену скрытый шипомёт. Он несколько раз атакует случайных врагов рядом; стена прикрывает конструкцию, но она распадается, если заклинатель отходит слишком далеко. Повторный каст заменяет предыдущую установку.</p></article>
+</section>
+<section id="level-3" class="spell-level"><h3>Уровень 3</h3>
+<article class="spell-card" data-level="3" data-name="launch clockwork bee"><header class="spell-heading"><img src="assets/launch_clockwork_bee.png" width="48" height="48" alt=""><div><h4 lang="en">Launch Clockwork Bee</h4><p class="muted">Уровень 3 · 3 MP · Forgecraft · дальность LOS · Power Cap 100</p></div></header>
+<p>Запускает механическую пчелу в выбранную видимую цель. Пчела заводится, атакует несколько раз и затем останавливается; чем выше Spell Power, тем дольше она может действовать. Остановившуюся пчелу можно снова завести, попытавшись войти в её клетку; это расходует 1 MP.</p></article>
+</section></section>
+
+<section id="level-4-6" class="spell-band"><h2>Уровни 4–6</h2>
+<section id="level-4" class="spell-level"><h3>Уровень 4</h3>
+<article class="spell-card" data-level="4" data-name="awaken armour"><header class="spell-heading"><img src="assets/awaken_armour.png" width="48" height="48" alt=""><div><h4 lang="en">Awaken Armour</h4><p class="muted">Уровень 4 · 4 MP · Forgecraft / Earth Magic · Power Cap 50</p></div></header>
+<p>Создаёт медленный боевой отголосок надетой брони. Его атака сильнее при более тяжёлой броне, а собственная защита связана с защитой исходного доспеха. Spell Power увеличивает прочность отголоска.</p></article>
+<article class="spell-card" data-level="4" data-name="iskenderun's battlesphere"><header class="spell-heading"><img src="assets/battlesphere.png" width="48" height="48" alt=""><div><h4 lang="en">Iskenderun's Battlesphere</h4><p class="muted">Уровень 4 · 4 MP · Forgecraft / Conjurations · Power Cap 100</p></div></header>
+<p>Создаёт боевую сферу, которая после destructive spells заклинателя автоматически атакует доступного видимого врага, предпочитая наиболее раненого. Заклинания можно направлять сквозь сферу без вреда для неё.</p></article>
+<article class="spell-card" data-level="4" data-name="forge blazeheart golem"><header class="spell-heading"><img src="assets/forge_blazeheart_golem.png" width="48" height="48" alt=""><div><h4 lang="en">Forge Blazeheart Golem</h4><p class="muted">Уровень 4 · 4 MP · Forgecraft / Fire Magic · Power Cap 100</p></div></header>
+<p>Создаёт железного голема с нестабильным огненным ядром. Голем уязвим в бою: когда его оболочка разрушается, ядро взрывается. Больший Spell Power усиливает взрыв.</p></article>
+<article class="spell-card" data-level="4" data-name="forge lightning spire"><header class="spell-heading"><img src="assets/forge_lightning_spire.png" width="48" height="48" alt=""><div><h4 lang="en">Forge Lightning Spire</h4><p class="muted">Уровень 4 · 4 MP · Forgecraft / Air Magic · Power Cap 100</p></div></header>
+<p>Создаёт неподвижный электрический шпиль, который периодически бьёт врагов разрядами. Он предпочитает атаковать противников, находящихся дальше от него.</p></article>
+<article class="spell-card" data-level="4" data-name="rending blade"><header class="spell-heading"><img src="assets/rending_blade.png" width="48" height="48" alt=""><div><h4 lang="en">Rending Blade</h4><p class="muted">Уровень 4 · 4 MP · Forgecraft / Conjurations · Power Cap 100</p></div></header>
+<p>Формирует магический клинок, который запускается melee-попаданием и проходит сквозь ближайших врагов, нанося неотразимый урон. Клинок временно резервирует оставшиеся MP; больший резерв усиливает его.</p></article>
+</section>
+<section id="level-5" class="spell-level"><h3>Уровень 5</h3>
+<article class="spell-card" data-level="5" data-name="alistair's walking alembic"><header class="spell-heading"><img src="assets/walking_alembic.png" width="48" height="48" alt=""><div><h4 lang="en">Alistair's Walking Alembic</h4><p class="muted">Уровень 5 · 5 MP · Forgecraft / Alchemy · Power Cap 100</p></div></header>
+<p>Создаёт передвижной алхимический аппарат. Его нагрев растёт в melee-бою; разогретый аппарат выпускает токсичные облака. После завершения реакции он раздаёт союзникам приготовленное зелье и распадается.</p></article>
+<article class="spell-card" data-level="5" data-name="hoarfrost cannonade"><header class="spell-heading"><img src="assets/hoarfrost_cannonade.png" width="48" height="48" alt=""><div><h4 lang="en">Hoarfrost Cannonade</h4><p class="muted">Уровень 5 · 5 MP · Forgecraft / Ice Magic · Power Cap 200</p></div></header>
+<p>Создаёт две недолговечные ледяные пушки дальнего боя. Их выстрелы замедляют врагов; если пушки не уничтожены и не прерваны, в конце они дают усиленный совместный залп.</p></article>
+<article class="spell-card" data-level="5" data-name="nazja's percussive tempering"><header class="spell-heading"><img src="assets/percussive_tempering.png" width="48" height="48" alt=""><div><h4 lang="en">Nazja's Percussive Tempering</h4><p class="muted">Уровень 5 · 5 MP · Forgecraft · дальность LOS · Power Cap 200</p></div></header>
+<p>Чинит и временно усиливает одну из Forgecraft-конструкций, созданных самим заклинателем. Во время закалки получает урон от взрывающих ударов каждый враг рядом с конструкцией. Нельзя повторно усилить её до окончания текущего эффекта.</p></article>
+</section>
+<section id="level-6" class="spell-level"><h3>Уровень 6</h3>
+<article class="spell-card" data-level="6" data-name="fortress blast"><header class="spell-heading"><img src="assets/fortress_blast.png" width="48" height="48" alt=""><div><h4 lang="en">Fortress Blast</h4><p class="muted">Уровень 6 · 6 MP · Forgecraft · дальность 3 · Power Cap 75</p></div></header>
+<p>Готовит кинетическую ударную волну, расходуя физическую прочность заклинателя. На время подготовки заклинатель закреплён на месте, но может совершать другие действия; Spell Power ускоряет срабатывание, а сила взрыва зависит от AC.</p></article>
+<article class="spell-card" data-level="6" data-name="forge monarch bomb"><header class="spell-heading"><img src="assets/monarch_bomb.png" width="48" height="48" alt=""><div><h4 lang="en">Forge Monarch Bomb</h4><p class="muted">Уровень 6 · 6 MP · Forgecraft / Fire Magic · Power Cap 200</p></div></header>
+<p>Создаёт летающую фабрику зажигательных бомбочек, которая выпускает их по врагам. Повторное применение взрывает фабрику и оставшиеся бомбочки; заклинатель не получает урон от этих взрывов.</p></article>
+<article class="spell-card" data-level="6" data-name="forge phalanx beetle"><header class="spell-heading"><img src="assets/phalanx_beetle.png" width="48" height="48" alt=""><div><h4 lang="en">Forge Phalanx Beetle</h4><p class="muted">Уровень 6 · 6 MP · Forgecraft · Power Cap 200</p></div></header>
+<p>Призывает защитного жука-стража. Пока он рядом, жук повышает AC заклинателя и кусает врагов; если отстал, старается вернуться к хозяину. Spell Power усиливает его защитный бонус и прочность.</p></article>
+</section></section>
+
+<section id="level-7-9" class="spell-band"><h2>Уровни 7–9</h2>
+<section id="level-7" class="spell-level"><h3>Уровень 7</h3>
+<article class="spell-card" data-level="7" data-name="diamond sawblades"><header class="spell-heading"><img src="assets/diamond_sawblades.png" width="48" height="48" alt=""><div><h4 lang="en">Diamond Sawblades</h4><p class="muted">Уровень 7 · 7 MP · Forgecraft · Power Cap 200</p></div></header>
+<p>Создаёт вокруг заклинателя до четырёх неподвижных пильных дисков. Несколько ходов они разрезают соседних врагов, поэтому эффективность зависит от того, останутся ли противники рядом с лезвиями.</p></article>
+<article class="spell-card" data-level="7" data-name="hellfire mortar"><header class="spell-heading"><img src="assets/hellfire_mortar.png" width="48" height="48" alt=""><div><h4 lang="en">Hellfire Mortar</h4><p class="muted">Уровень 7 · 7 MP · Forgecraft / Earth Magic / Fire Magic · дальность LOS · Power Cap 200</p></div></header>
+<p>Раскалывает землю перед заклинателем, формирует в лавовом желобе mortar и запускает его по желобу. Конструкция движется самостоятельно и обстреливает врагов магмой; когда она доходит до конца пути или её движение блокируется, mortar погружается в лаву. Длина пути и преграды влияют на число выстрелов.</p></article>
+<article class="spell-card" data-level="7" data-name="spellspark servitor"><header class="spell-heading"><img src="assets/spellspark_servitor.png" width="48" height="48" alt=""><div><h4 lang="en">Spellspark Servitor</h4><p class="muted">Уровень 7 · 7 MP · Forgecraft / Conjurations · Power Cap 200</p></div></header>
+<p>Создаёт металлического слугу, который применяет подходящие damaging spells, известные заклинателю. Набор доступных ему заклинаний задаётся через <span lang="en">Imbue Servitor</span>; слуга выбирает цель и колдует самостоятельно.</p></article>
+<article class="spell-card" data-level="7" data-name="splinterfrost shell"><header class="spell-heading"><img src="assets/splinterfrost_shell.png" width="48" height="48" alt=""><div><h4 lang="en">Splinterfrost Shell</h4><p class="muted">Уровень 7 · 7 MP · Forgecraft / Ice Magic · дальность 1 · Power Cap 200</p></div></header>
+<p>Создаёт вокруг заклинателя ледяную полукруглую баррикаду, при необходимости оттесняя существ. Разрушенные сегменты выпускают ледяные снаряды; чем дальше заклинатель от оболочки, тем быстрее она тает.</p></article>
+</section>
+<section id="level-9" class="spell-level"><h3>Уровень 9</h3>
+<article class="spell-card" data-level="9" data-name="platinum paragon"><header class="spell-heading"><img src="assets/platinum_paragon.png" width="48" height="48" alt=""><div><h4 lang="en">Platinum Paragon</h4><p class="muted">Уровень 9 · 9 MP · Forgecraft · дальность 3 · Power Cap 200</p></div></header>
+<p>Призывает стойкого к магии чемпиона с копией выбранного артефактного melee-оружия; при появлении он создаёт ударную волну. Чемпион атакует вместе с заклинателем, иногда парирует направленные на него удары и накапливает заряд. Повторный каст перегружает его: тот наносит серию усиленных атак по области и исчезает.</p></article>
+</section></section>
+
+<details id="sources"><summary>Проверенные источники DCSS 0.35.0</summary><p>Все уровни, школы, дальности, Power Caps и tiles сверены с <a href="https://github.com/crawl/crawl/blob/c5371359e89cfeca8e81a352f17019da98ac79e1/crawl-ref/source/spl-data.h#L2074-L2083">данными Battlesphere</a>, <a href="https://github.com/crawl/crawl/blob/c5371359e89cfeca8e81a352f17019da98ac79e1/crawl-ref/source/spl-data.h#L2533-L2608">данными Spire, Golem и Servitor</a>, <a href="https://github.com/crawl/crawl/blob/c5371359e89cfeca8e81a352f17019da98ac79e1/crawl-ref/source/spl-data.h#L3559-L3568">данными Awaken Armour</a>, <a href="https://github.com/crawl/crawl/blob/c5371359e89cfeca8e81a352f17019da98ac79e1/crawl-ref/source/spl-data.h#L4037-L4112">данными Cannonade и Mortar</a> и <a href="https://github.com/crawl/crawl/blob/c5371359e89cfeca8e81a352f17019da98ac79e1/crawl-ref/source/spl-data.h#L4263-L4448">остальными Forgecraft-заклинаниями</a>. Player-facing описания сверены с <a href="https://github.com/crawl/crawl/blob/c5371359e89cfeca8e81a352f17019da98ac79e1/crawl-ref/source/dat/descript/spells.txt">описаниями заклинаний</a>; реализация — с <a href="https://github.com/crawl/crawl/blob/c5371359e89cfeca8e81a352f17019da98ac79e1/crawl-ref/source/spl-cast.cc">кастом игрока</a>, <a href="https://github.com/crawl/crawl/blob/c5371359e89cfeca8e81a352f17019da98ac79e1/crawl-ref/source/spl-summoning.cc">механикой конструкций</a> и другими файлами pinned commit <code>c5371359e89cfeca8e81a352f17019da98ac79e1</code>.</p></details>
+</main>
+</div>
+</body>
+</html>

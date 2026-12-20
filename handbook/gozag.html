@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gozag — Владыка богатства — DCSS Handbook</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+</head>
+<body>
+<a class="skip" href="#main">К основному содержанию</a>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand"><a class="brand-logo" href="index.html" aria-label="DCSS Handbook — главная"><img class="brand-image brand-image-light" src="assets/dcss-light.png" width="48" height="48" alt=""><img class="brand-image brand-image-dark" src="assets/dcss-dark.png" width="48" height="48" alt=""></a><a class="brand-title" href="index.html">DCSS Handbook</a><div class="brand-meta"><small>0.35.0</small><span class="theme-control"><button class="theme-toggle" type="button" aria-label="Переключить тему" aria-pressed="false" hidden></button><span class="theme-indicator" aria-hidden="true"><img class="theme-sun" src="assets/sun.svg" alt=""><img class="theme-moon" src="assets/moon.svg" alt=""></span></span></div></div>
+<nav class="section-tabs" aria-label="Разделы справочника"><a href="gods.html" aria-current="page">Пантеон</a><a href="magic/index.html">Магия</a></nav>
+<nav aria-labelledby="toc"><h2 id="toc">Содержание</h2><ul><li><a href="#piety">1. Благочестие (Piety)</a></li>
+<li><a href="#abilities">2. Таблица способностей</a></li>
+<li><a href="#examples">3. Механики и примеры</a></li>
+<li><a href="#skill">4. Навыки и сила способностей</a></li>
+<li><a href="#conduct">5. Религиозные ограничения</a></li>
+<li><a href="#wrath">6. Наказание за отступничество</a></li>
+<li><a href="#sources">Источники</a></li></ul></nav>
+<nav aria-labelledby="pantheon"><h2 id="pantheon">Пантеон</h2><ul><li><a href="ashenzari.html" lang="en">Ashenzari</a></li><li><a href="beogh.html" lang="en">Beogh</a></li><li><a href="cheibriados.html" lang="en">Cheibriados</a></li><li><a href="dithmenos.html" lang="en">Dithmenos</a></li><li><a href="elyvilon.html" lang="en">Elyvilon</a></li><li><a href="fedhas.html" lang="en">Fedhas</a></li><li><a href="gozag.html" lang="en" aria-current="page">Gozag</a></li><li><a href="hepliaklqana.html" lang="en">Hepliaklqana</a></li><li><a href="ignis.html" lang="en">Ignis</a></li><li><a href="jiyva.html" lang="en">Jiyva</a></li><li><a href="kikubaaqudgha.html" lang="en">Kikubaaqudgha</a></li><li><a href="lugonu.html" lang="en">Lugonu</a></li><li><a href="makhleb.html" lang="en">Makhleb</a></li><li><a href="nemelex-xobeh.html" lang="en">Nemelex Xobeh</a></li><li><a href="okawaru.html" lang="en">Okawaru</a></li><li><a href="qazlal.html" lang="en">Qazlal</a></li><li><a href="ru.html" lang="en">Ru</a></li><li><a href="sif-muna.html" lang="en">Sif Muna</a></li><li><a href="the-shining-one.html" lang="en">The Shining One</a></li><li><a href="trog.html" lang="en">Trog</a></li><li><a href="uskayaw.html" lang="en">Uskayaw</a></li><li><a href="vehumet.html" lang="en">Vehumet</a></li><li><a href="wu-jian.html" lang="en">Wu Jian</a></li><li><a href="xom.html" lang="en">Xom</a></li><li><a href="yredelemnul.html" lang="en">Yredelemnul</a></li><li><a href="zin.html" lang="en">Zin</a></li></ul></nav>
+</aside>
+<main id="main" tabindex="-1">
+<header class="hero">
+  <figure><img src="assets/altars/gozag0.png" width="64" height="64" alt=""><figcaption>Алтарь</figcaption></figure>
+  <div><p class="eyebrow">Пантеон · DCSS 0.35.0</p><h1 lang="en">Gozag</h1><p class="epithet">Владыка богатства</p></div>
+</header>
+<p>Гозаг заменяет звёзды благочестия золотом. Враг превращается в монеты, деньги сразу же меняют поведение других монстров, а накопленное состояние можно пустить на усиления, торговцев или подкуп целой ветки. Главный выбор — не тратить весь капитал на долгосрочное снаряжение, если впереди нужен аварийный запас.</p>
+<section id="piety"><h2>1. Благочестие (Piety)</h2>
+<p>Обычного благочестия нет. Вступление может стоить золото; после принятия веры покупай дары непосредственно за монеты.</p>
+</section>
+<section id="abilities"><h2>2. Таблица способностей</h2>
+<div class="table-scroll"><table>
+  <caption>Порог открытия и цена одного применения</caption>
+  <thead><tr><th scope="col">Ранг</th><th scope="col">Способность</th><th scope="col">MP</th><th scope="col">Благочестие или ресурс</th></tr></thead>
+  <tbody><tr><td>0</td><th scope="row"><a href="#ability-1">Gold Distraction</a></th><td>—</td><td>—</td></tr><tr><td>0</td><th scope="row"><a href="#ability-2">Purchase Blessing</a></th><td>—</td><td>золото</td></tr><tr><td>0</td><th scope="row"><a href="#ability-3">Call Merchant</a></th><td>—</td><td>золото</td></tr><tr><td>0</td><th scope="row"><a href="#ability-4">Bribe Branch</a></th><td>—</td><td>3 000 золота</td></tr></tbody>
+</table></div>
+<p class="muted">0 — с начала служения; «—» — без отдельного порога или расхода. Дополнительные условия и затраты указаны в описании. Активные молитвы ищи в меню <kbd>a</kbd>, сведения о религии — в меню <kbd>^</kbd>.</p>
+</section>
+<section id="examples"><h2>3. Механики и примеры</h2>
+<article class="ability" id="ability-1">
+<h3>Gold Distraction</h3>
+<p>Появившееся золото иногда отвлекает других врагов.</p>
+
+<p class="example"><strong>Пример.</strong> Убей слабую цель, пока опасный враг рядом, и используй его отвлечение, если оно произошло.</p>
+</article>
+<article class="ability" id="ability-2">
+<h3>Purchase Blessing</h3>
+<p>Предлагает три набора эффектов, похожих на эффекты зелий, по разной цене. После показа нельзя отказаться от покупки; выбранный набор применяется сразу.</p>
+
+<p class="example"><strong>Пример.</strong> В тяжёлом бою сравни доступные пакеты: лечение и защитные эффекты сейчас ценнее лишнего боевого усиления без запаса HP.</p>
+</article>
+<article class="ability" id="ability-3">
+<h3>Call Merchant</h3>
+<p>Оплачивает открытие магазина. Цена растёт с числом профинансированных магазинов.</p>
+
+<p class="example"><strong>Пример.</strong> Закажи магазин под конкретный пробел в экипировке, если после оплаты останутся деньги на покупки.</p>
+</article>
+<article class="ability" id="ability-4">
+<h3>Bribe Branch</h3>
+<p>Пополняет фонд подкупа текущей подходящей ветки. Некоторые разумные враги пропустят тебя или присоединятся, расходуя фонд.</p>
+
+<p class="example"><strong>Пример.</strong> Оплати до раскрытия большой группы в ветке с разумными противниками; не рассчитывай на подкуп безмозглых существ.</p>
+</article>
+</section>
+<section id="skill"><h2>4. Навыки и сила способностей</h2>
+<p>Invocations не даёт бонусов. Эффекты открыты при вступлении, если хватает денег и соблюдены условия.</p>
+</section>
+<section id="conduct"><h2>5. Религиозные ограничения</h2>
+<p>Побеждённые враги превращаются в золото вместо тел. Стратегии, которым нужны оставленные трупы, от этого теряют ресурс.</p>
+</section>
+<section id="wrath"><h2>6. Наказание за отступничество</h2>
+<p>Открытые через Гозага магазины закрываются, а половина золота удерживается как плата за расторжение сделки. Золото может отвлекать самого отступника, выпитое зелье может не подействовать, а враги получают свои зелья усиления.</p>
+</section>
+<section id="sources"><h2>Источники</h2>
+<p>Справочник составлен для DCSS 0.35.0. Механики и числа в других версиях могут отличаться.</p>
+<ul class="sources">
+<li><a href="https://github.com/crawl/crawl/blob/0.35.0/crawl-ref/source/dat/descript/gods.txt">Внутриигровые описания богов</a> и <a href="https://github.com/crawl/crawl/blob/0.35.0/crawl-ref/source/dat/descript/ability.txt">описания способностей</a>.</li>
+<li><a href="https://github.com/crawl/crawl/blob/0.35.0/crawl-ref/source/religion.cc">Ранги и дары</a>, <a href="https://github.com/crawl/crawl/blob/0.35.0/crawl-ref/source/ability.cc">стоимость молитв</a>, <a href="https://github.com/crawl/crawl/blob/0.35.0/crawl-ref/source/god-conduct.cc">правила поведения</a> и <a href="https://github.com/crawl/crawl/blob/0.35.0/crawl-ref/source/god-wrath.cc">божественный гнев</a>.</li>
+<li><a href="https://github.com/crawl/crawl/blob/0.35.0/crawl-ref/source/rltiles/dngn/altars/gozag0.png">Оригинальный тайл алтаря</a> · <a href="assets/altars/LICENSE.txt">заметка об игровых тайлах</a>.</li>
+</ul>
+</section>
+</main>
+</div>
+</body>
+</html>
