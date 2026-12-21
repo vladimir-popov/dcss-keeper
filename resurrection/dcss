@@ -1,14 +1,20 @@
 #!/bin/sh
 set -eu
 
-APP_DEFAULT='/Applications/Dungeon Crawl Stone Soup - Tiles.app'
 BUNDLE_ID='net.sourceforge.crawl-ref'
-SAVE_DIR=${DCSS_SAVE_DIR:-"$HOME/Library/Application Support/Dungeon Crawl Stone Soup/saves"}
-ARCHIVE_ROOT=${DCSS_ARCHIVE_ROOT:-"$HOME/.local/state/dcss"}
+case "$(uname -s)" in
+  Darwin) SAVE_DEFAULT="$HOME/Library/Application Support/Dungeon Crawl Stone Soup/saves" ;;
+  Linux) SAVE_DEFAULT="$HOME/.crawl/saves" ;;
+  *) SAVE_DEFAULT="$HOME/.crawl/saves" ;;
+esac
+SAVE_DIR=${DCSS_SAVE_DIR:-$SAVE_DEFAULT}
+STATE_HOME="$HOME/.local/state"
+case "${XDG_STATE_HOME:-}" in /*) STATE_HOME=$XDG_STATE_HOME ;; esac
+ARCHIVE_ROOT=${DCSS_ARCHIVE_ROOT:-"$STATE_HOME/dcss"}
 BACKUPS="$ARCHIVE_ROOT/backups"
 CHARACTERS="$ARCHIVE_ROOT/characters"
 
-usage() { printf '%s\n' 'Usage: dcss play [--app APP_PATH] | backup [name] | list [backups] | restore [name] | delete CHARACTER... | help'; }
+usage() { printf '%s\n' 'Usage: dcss play [--tiles | --app APP_PATH] | backup [name] | list [--backup] | restore [--backup] [name] | delete [--backup] NAMES... | help'; }
 usage_error() { usage >&2; exit 2; }
 die() { printf 'dcss: %s\n' "$*" >&2; exit 1; }
 exists() { [ -e "$1" ] || [ -L "$1" ]; }
@@ -38,18 +44,26 @@ lock_archive() {
   trap 'exit 143' TERM
 }
 check_game_closed() {
-  # The official Console launcher starts crawl in Terminal, outside AppKit's registry.
-  if pgrep -f '/Dungeon Crawl Stone Soup - Console\.app/Contents/Resources/crawl( |$)' >/dev/null; then
-    die 'console game process detected; close DCSS before changing saves'
-  elif [ "$?" -ne 1 ]; then
-    die 'cannot verify whether console DCSS is running'
-  fi
-  command -v swift >/dev/null 2>&1 || die 'cannot verify whether DCSS is running'
-  result=$(swift -e 'import AppKit; print(CommandLine.arguments.dropFirst().contains { !NSRunningApplication.runningApplications(withBundleIdentifier: $0).isEmpty } ? "RUNNING" : "CLOSED")' "$BUNDLE_ID" "$@" 2>/dev/null) || die 'cannot verify whether DCSS is running'
-  case "$result" in
-    CLOSED) ;;
-    RUNNING) die 'game process detected; close DCSS before changing saves' ;;
-    *) die 'cannot verify whether DCSS is running' ;;
+  command -v pgrep >/dev/null 2>&1 || die 'cannot verify whether DCSS is running'
+  for process in crawl crawl-tiles; do
+    if pgrep -x "$process" >/dev/null 2>&1; then
+      die 'game process detected; close DCSS before changing saves'
+    else
+      status=$?
+      [ "$status" -eq 1 ] || die 'cannot verify whether DCSS is running'
+    fi
+  done
+  case "$(uname -s)" in
+    Darwin)
+      command -v swift >/dev/null 2>&1 || die 'cannot verify whether DCSS is running'
+      result=$(swift -e 'import AppKit; print(CommandLine.arguments.dropFirst().contains { !NSRunningApplication.runningApplications(withBundleIdentifier: $0).isEmpty } ? "RUNNING" : "CLOSED")' "$BUNDLE_ID" "$@" 2>/dev/null) || die 'cannot verify whether DCSS is running'
+      case "$result" in
+        CLOSED) ;;
+        RUNNING) die 'game process detected; close DCSS before changing saves' ;;
+        *) die 'cannot verify whether DCSS is running' ;;
+      esac ;;
+    Linux) ;;
+    *) die 'unsupported operating system; cannot verify whether DCSS is running' ;;
   esac
 }
 check_archive_paths() {
@@ -126,6 +140,36 @@ delete_character() {
   rm "$target" || die "could not delete saved character: $name"
   printf 'Deleted saved character: %s\n' "$name"
 }
+restore_character() {
+  name=$1
+  case "$name" in
+    */*) mode=${name%/*}; file=${name##*/}; case "$mode" in sprint|descent) ;; *) usage_error ;; esac ;;
+    *) mode=; file=$name ;;
+  esac
+  case "$file" in *.cs|*.CS|*.Cs|*.cS) ;; *) usage_error ;; esac
+  case "$file" in ''|*/*|.*|*[!A-Za-z0-9._-]*) usage_error ;; esac
+  check_archive_paths
+  check_tree_if_present "$CHARACTERS"
+  check_tree_if_present "$CHARACTERS${mode:+/$mode}"
+  source="$CHARACTERS${mode:+/$mode}/$file"
+  regular_file "$source" || die "saved character not found: $name"
+  target="$SAVE_DIR${mode:+/$mode}/$file"
+  exists "$target" && die "active save already exists: $name"
+  if ! confirm "Restore saved character '$name'?"; then printf '%s\n' 'Restore declined.'; return; fi
+  check_game_closed
+  copy_character "$source" "$target" new
+  printf 'Restored saved character: %s\n' "$name"
+}
+delete_backup() {
+  valid_name "$1"
+  check_archive_paths
+  target="$BACKUPS/snapshot-$1"
+  [ -d "$target" ] && [ ! -L "$target" ] || die "backup not found: $1"
+  if ! confirm "Delete full backup '$1'?"; then printf '%s\n' 'Deletion declined.'; return; fi
+  if ! confirm "Really delete full backup '$1'? This cannot be undone."; then printf '%s\n' 'Deletion declined.'; return; fi
+  rm -rf "$target" || die "could not delete backup: $1"
+  printf 'Deleted backup: %s\n' "$1"
+}
 restore_backup() {
   valid_name "$1"
   check_archive_paths
@@ -188,41 +232,17 @@ copy_character() (
   fi
 )
 
-# Prefer character copies, then the newest full backup that contains the save.
+# Restore missing active saves only from the character checkpoint archive.
 offer_mode_restores() (
   mode=$1
-  set --
-  for source_dir in "$CHARACTERS" "$BACKUPS"/snapshot-*; do
-    [ -d "$source_dir" ] && [ ! -L "$source_dir" ] || continue
-    source_dir=$source_dir$mode
-    [ -d "$source_dir" ] && [ ! -L "$source_dir" ] || continue
-    for source in "$source_dir"/*.[cC][sS] "$source_dir"/.*.[cC][sS]; do
-      regular_file "$source" || continue
-      file=${source##*/}
-      if exists "$SAVE_DIR$mode/$file"; then continue; fi
-      for seen do if [ "$seen" = "$file" ]; then continue 2; fi; done
-      set -- "$@" "$file"
-    done
-  done
-  for file do
-    if exists "$SAVE_DIR$mode/$file"; then continue; fi
-    source="$CHARACTERS$mode/$file"
-    if ! regular_file "$source"; then
-      best=
-      for snap in "$BACKUPS"/snapshot-*; do
-        [ -d "$snap" ] && [ ! -L "$snap" ] || continue
-        [ -d "$snap$mode" ] && [ ! -L "$snap$mode" ] || continue
-        regular_file "$snap$mode/$file" || continue
-        if [ -z "$best" ] || [ "$snap" -nt "$best" ]; then best=$snap; fi
-      done
-      source="$best$mode/$file"
-    fi
+  source_dir="$CHARACTERS$mode"
+  [ -d "$source_dir" ] && [ ! -L "$source_dir" ] || return 0
+  for source in "$source_dir"/*.[cC][sS] "$source_dir"/.*.[cC][sS]; do
+    regular_file "$source" || continue
+    file=${source##*/}
+    exists "$SAVE_DIR$mode/$file" && continue
     if confirm "Restore character ${mode#/}${mode:+/}$file?"; then
-      check_game_closed "$app_id"
-      # Seed the checkpoint before launch; the character may die again in this session.
-      if ! regular_file "$CHARACTERS$mode/$file"; then
-        copy_character "$source" "$CHARACTERS$mode/$file" new
-      fi
+      check_game_closed "$BUNDLE_ID"
       copy_character "$source" "$SAVE_DIR$mode/$file" new
     else
       status=$?
@@ -241,27 +261,68 @@ update_mode_checkpoints() (
   done
 )
 play() {
-  app=$APP_DEFAULT
-  if [ "${1:-}" = --app ] && [ "$#" -eq 2 ]; then app=$2; else [ "$#" -eq 0 ] || usage_error; fi
-  [ -d "$app" ] || die "app bundle not found: $app"
-  [ ! -x "$app/Contents/Resources/crawl" ] || die 'use the Tiles app; cannot wait for the Console launcher'
-  app_id=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Contents/Info.plist") || die "could not identify app: $app"
+  mode=terminal
+  app=
+  while [ "$#" -gt 0 ]; do
+    case "$1" in
+      --tiles) [ "$mode" = terminal ] || usage_error; mode=tiles ;;
+      --app)
+        [ "$mode" = terminal ] && [ -z "$app" ] && [ "$#" -ge 2 ] || usage_error
+        app=$2
+        mode=app
+        shift ;;
+      *) usage_error ;;
+    esac
+    shift
+  done
+  os=$(uname -s)
+  if [ "$mode" = app ]; then
+    if [ "$os" = Darwin ] && [ -d "$app" ] && [ "${app##*.}" = app ]; then
+      launch_kind=bundle
+      launcher=$app
+    elif [ -x "$app" ] && [ ! -d "$app" ]; then
+      launch_kind=command
+      launcher=$app
+    else
+      die "application or executable not found: $app"
+    fi
+  else
+    command_name=crawl
+    [ "$mode" = tiles ] && command_name=crawl-tiles
+    if command -v "$command_name" >/dev/null 2>&1; then
+      launch_kind=command
+      launcher=$(command -v "$command_name")
+    elif [ "$os" = Darwin ]; then
+      launch_kind=application-name
+      if [ "$mode" = tiles ]; then launcher='Dungeon Crawl Stone Soup - Tiles'
+      else launcher='Dungeon Crawl Stone Soup - Console'
+      fi
+      command -v open >/dev/null 2>&1 || die 'macOS open command not found'
+    else
+      die "DCSS executable not found: $command_name"
+    fi
+  fi
+  case "$os" in Darwin|Linux) ;; *) die "unsupported operating system: $os" ;; esac
   lock_archive
   check_archive_paths
-  check_game_closed "$app_id"
+  check_game_closed "$BUNDLE_ID"
   check_tree_if_present "$SAVE_DIR"
-  for mode in '' /sprint /descent; do
-    check_tree_if_present "$SAVE_DIR$mode"
-    check_tree_if_present "$CHARACTERS$mode"
-    offer_mode_restores "$mode" || die 'could not read character restore confirmation; refusing to launch'
+  for mode_dir in '' /sprint /descent; do
+    check_tree_if_present "$SAVE_DIR$mode_dir"
+    check_tree_if_present "$CHARACTERS$mode_dir"
+    offer_mode_restores "$mode_dir" || die 'could not read character restore confirmation; refusing to launch'
   done
-  check_game_closed "$app_id"
-  open -W "$app" || die 'could not launch or wait for DCSS'
-  check_game_closed "$app_id"
+  check_game_closed "$BUNDLE_ID"
+  case "$launch_kind" in
+    command) "$launcher" || die 'could not launch or wait for DCSS' ;;
+    bundle) open -W "$launcher" || die 'could not launch or wait for DCSS' ;;
+    application-name) open -W -a "$launcher" || die 'could not launch or wait for DCSS' ;;
+  esac
+  check_game_closed "$BUNDLE_ID"
   check_tree_if_present "$SAVE_DIR"
-  for mode in '' /sprint /descent; do
-    check_tree_if_present "$SAVE_DIR$mode"
-    update_mode_checkpoints "$mode"
+  for mode_dir in '' /sprint /descent; do
+    check_tree_if_present "$SAVE_DIR$mode_dir"
+    update_mode_checkpoints "$mode_dir"
   done
 }
 
@@ -272,20 +333,29 @@ case "${1:-}" in
   list)
     case "$#:${2:-}" in
       1:) list_characters ;;
-      2:backups) list_backups ;;
+      2:--backup) list_backups ;;
       *) usage_error ;;
     esac ;;
   restore)
     shift
-    case "$#" in
-      0) list_backups ;;
-      1) lock_archive; restore_backup "$1" ;;
+    lock_archive
+    case "$#:${1:-}:${2:-}" in
+      0::) list_characters ;;
+      1:--backup:) list_backups ;;
+      1:*:) restore_character "$1" ;;
+      2:--backup:*) restore_backup "$2" ;;
       *) usage_error ;;
     esac ;;
   delete)
     shift
     [ "$#" -ge 1 ] || usage_error
     lock_archive
-    for character do delete_character "$character"; done ;;
+    if [ "$1" = --backup ]; then
+      shift
+      [ "$#" -ge 1 ] || usage_error
+      for backup_name do delete_backup "$backup_name"; done
+    else
+      for character do delete_character "$character"; done
+    fi ;;
   *) usage_error ;;
 esac
