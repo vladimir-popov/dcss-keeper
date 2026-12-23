@@ -28,6 +28,7 @@
 <section id="school-about"><h2>Особенности школы</h2>
 <p>Summonings призывает временных союзников и существ, которые атакуют, защищают или помогают заклинателю другими способами. Условия управления призывом различаются: одни существа выбирают цели сами, другие привязаны к отмеченному врагу, местности или дистанции до хозяина. Призывы могут занимать клетки и мешать передвижению, а время жизни и полезность зависят от конкретного заклинания.</p>
 <p>В каталоге — все заклинания с Summoning среди школ, доступные в книгах игрока DCSS 0.35.0, в том числе мультишкольные. Базовая цена MP обычно равна уровню заклинания; эффекты игры могут её изменить. Power Cap указан только там, где в данных заклинания задан ненулевой предел. Подробнее — в разделе <a href="mechanics.html">общих механик магии</a>.</p>
+<p>В формулах <code>P</code> — Spell Power, <code>div_rand_round(a, b)</code> — деление со случайным округлением, <code>random2(n)</code> — бросок от 0 до n − 1 (0 при n ≤ 1). Примеры при P = 0 и на Power Cap описывают параметры призыва; фактическое число союзников может быть меньше, если их негде разместить.</p>
 </section>
 <div class="spell-tools">
 <label>Поиск <input id="spell-search" type="search" placeholder="Название заклинания" autocomplete="off"></label>
@@ -38,57 +39,73 @@
 <section id="level-1-3" class="spell-band"><h2>Уровни 1–3</h2>
 <section id="level-1" class="spell-level"><h3>Уровень 1</h3>
 <article class="spell-card" data-level="1" data-name="summon small mammal"><header class="spell-heading"><img src="assets/summon_small_mammal.png" width="48" height="48" alt=""><div><h4 lang="en">Summon Small Mammal</h4><p class="muted">Уровень 1 · 1 MP · Summoning · Power Cap 25</p></div></header>
-<p>Призывает небольшого зверька — крысу, летучую мышь или квокку. С ростом Spell Power увеличивается шанс получить квокку.</p></article>
+<p>Призывает небольшого зверька — крысу, летучую мышь или квокку. С ростом Spell Power увеличивается шанс получить квокку.</p>
+<p><strong>Вид зверька:</strong> вероятность квокки — <code class="formula">1 − min(1, 10 / (P + 1))</code>; иначе крыса и летучая мышь равновероятны. При P = 0 квокка не выпадает, крыса и мышь — по 50%; на Power Cap 25 квокка выпадает с вероятностью 8/13 (≈61,5%), крыса и мышь — по 5/26 (≈19,2%).</p></article>
 </section>
 <section id="level-2" class="spell-level"><h3>Уровень 2</h3>
 <article class="spell-card" data-level="2" data-name="call imp"><header class="spell-heading"><img src="assets/call_imp.png" width="48" height="48" alt=""><div><h4 lang="en">Call Imp</h4><p class="muted">Уровень 2 · 2 MP · Summoning · Power Cap 50</p></div></header>
-<p>Призывает малого демона, вооружённого копьём. Более высокая сила заклинания улучшает качество его оружия.</p></article>
+<p>Призывает малого демона, вооружённого копьём. Более высокая сила заклинания улучшает качество его оружия.</p>
+<p><strong>Зачарование копья:</strong> <code class="formula">floor(P / 10) − 4</code>: −4 при P = 0, +1 на Power Cap 50.</p></article>
 </section>
 <section id="level-3" class="spell-level"><h3>Уровень 3</h3>
 <article class="spell-card" data-level="3" data-name="call canine familiar"><header class="spell-heading"><img src="assets/call_canine_familiar.png" width="48" height="48" alt=""><div><h4 lang="en">Call Canine Familiar</h4><p class="muted">Уровень 3 · 3 MP · Summoning · Power Cap 100</p></div></header>
-<p>Призывает инугами — боевого собачьего фамильяра, который может рассекать соседних врагов. Повторный каст рядом с ним лечит его, снимает отравление и подготавливает ускоренную следующую атаку.</p></article>
+<p>Призывает инугами — боевого собачьего фамильяра, который может рассекать соседних врагов. Повторный каст рядом с ним лечит его, снимает отравление и подготавливает ускоренную следующую атаку.</p>
+<p><strong>Инугами:</strong> <code class="formula">14 + div_rand_round(P, 4)</code> HP, <code class="formula">3 + div_rand_round(P, 15)</code> HD, базовый урон атаки <code class="formula">5 + div_rand_round(P, 7)</code> и прибавка к базовому AC <code class="formula">div_rand_round(P, 10)</code>. При P = 0 — 14 HP, 3 HD, базовый урон 5 и +0 AC; на Power Cap 100 — 39 HP, 9–10 HD, базовый урон 19–20 и +10 AC. Повторное применение лечит <code class="formula">random_range(5, 9) + div_rand_round(P, 5)</code> HP: 5–9 или 25–29 HP соответственно, в пределах максимума.</p></article>
 <article class="spell-card" data-level="3" data-name="summon ice beast"><header class="spell-heading"><img src="assets/summon_ice_beast.png" width="48" height="48" alt=""><div><h4 lang="en">Summon Ice Beast</h4><p class="muted">Уровень 3 · 3 MP · Summoning / Ice Magic · Power Cap 100</p></div></header>
-<p>Призывает ледяного зверя для боя на стороне заклинателя. Чем выше сила заклинания, тем сильнее призванное существо.</p></article>
+<p>Призывает ледяного зверя для боя на стороне заклинателя. Чем выше сила заклинания, тем сильнее призванное существо.</p>
+<p><strong>Ледяной зверь:</strong> <code class="formula">3 + div_rand_round(P, 13)</code> HD: 3 HD при P = 0, 10–11 HD на Power Cap 100.</p></article>
 </section></section>
 
 <section id="level-4-6" class="spell-band"><h2>Уровни 4–6</h2>
 <section id="level-4" class="spell-level"><h3>Уровень 4</h3>
 <article class="spell-card" data-level="4" data-name="eringya's surprising crocodile"><header class="spell-heading"><img src="assets/surprising_crocodile.png" width="48" height="48" alt=""><div><h4 lang="en">Eringya's Surprising Crocodile</h4><p class="muted">Уровень 4 · 4 MP · Summoning · дальность 1 · Power Cap 100</p></div></header>
-<p>Крокодил возникает под заклинателем и бросается на соседнего врага, после атаки отталкивая и цель, и заклинателя. Пока крокодил активен, заклинание нельзя применить снова.</p></article>
+<p>Крокодил возникает под заклинателем и бросается на соседнего врага, после атаки отталкивая и цель, и заклинателя. Пока крокодил активен, заклинание нельзя применить снова.</p>
+<p><strong>Крокодил:</strong> <code class="formula">3 + div_rand_round(P, 15)</code> HD: 3 HD при P = 0, 9–10 HD на Power Cap 100. Заклинатель отступает на 2 клетки, если цель можно утащить, иначе на 1 клетку; это не зависит от силы.</p></article>
 <article class="spell-card" data-level="4" data-name="martyr's knell"><header class="spell-heading"><img src="assets/martyrs_knell.png" width="48" height="48" alt=""><div><h4 lang="en">Martyr's Knell</h4><p class="muted">Уровень 4 · 4 MP · Summoning / Necromancy · Power Cap 100</p></div></header>
-<p>Призывает душу мученика, принимающую на себя часть урона, предназначенного союзникам. Если душа погибает, она становится призрачным духом, который наносит врагам иллюзорные раны; раны исчезают вместе с духом, если цель не погибла раньше.</p></article>
+<p>Призывает душу мученика, принимающую на себя часть урона, предназначенного союзникам. Если душа погибает, она становится призрачным духом, который наносит врагам иллюзорные раны; раны исчезают вместе с духом, если цель не погибла раньше.</p>
+<p><strong>Душа мученика:</strong> <code class="formula">6 + div_rand_round(P, 11)</code> HD: 6 HD при P = 0, 15–16 HD на Power Cap 100.</p></article>
 <article class="spell-card" data-level="4" data-name="summon seismosaurus egg"><header class="spell-heading"><img src="assets/summon_seismosaurus_egg.png" width="48" height="48" alt=""><div><h4 lang="en">Summon Seismosaurus Egg</h4><p class="muted">Уровень 4 · 4 MP · Summoning / Earth Magic · Power Cap 100</p></div></header>
-<p>Призывает почти готовое к вылуплению яйцо. Оно вылупится через несколько ходов, если поблизости видны враги и заклинатель остаётся рядом. Молодой seismosaurus атакует сейсмическими волнами: они опасны для нелетающих существ и могут сбить их с ног.</p></article>
+<p>Призывает почти готовое к вылуплению яйцо. Оно вылупится через несколько ходов, если поблизости видны враги и заклинатель остаётся рядом. Молодой seismosaurus атакует сейсмическими волнами: они опасны для нелетающих существ и могут сбить их с ног.</p>
+<p><strong>Яйцо:</strong> <code class="formula">7 + div_rand_round(P, 20)</code> HD: 7 HD при P = 0 и 12 HD на Power Cap 100. Эти HD наследует вылупившийся seismosaurus; после вылупления он живёт 40–55 обычных ходов. См. также <a href="earth.html">Earth Magic</a>.</p></article>
 </section>
 <section id="level-5" class="spell-level"><h3>Уровень 5</h3>
 <article class="spell-card" data-level="5" data-name="summon forest"><header class="spell-heading"><img src="assets/summon_forest.png" width="48" height="48" alt=""><div><h4 lang="en">Summon Forest</h4><p class="muted">Уровень 5 · 5 MP · Summoning / Translocations · Power Cap 200</p></div></header>
-<p>Для каста требуется открытое пространство. Временно соединяет место с лесным планом: появляется дух леса, а деревья атакуют ближайших врагов. Сила заклинания влияет на срок жизни, размер и плотность лесного участка, а также на мощь духа.</p></article>
+<p>Для каста требуется открытое пространство. Временно соединяет место с лесным планом: появляется дух леса, а деревья атакуют ближайших врагов. Сила заклинания влияет на срок жизни, размер и плотность лесного участка, а также на мощь духа.</p>
+<p><strong>Лес:</strong> начальная длительность — <code class="formula">random_range(120 + P, 200 + div_rand_round(3 × P, 2))</code> aut; дриада имеет <code class="formula">6 + div_rand_round(P, 16)</code> HD. Попавшая по цели ветвь наносит <code class="formula">HD + random2(HD)</code> урона до AC. При P = 0 — 120–200 aut, 6 HD и 6–11 урона; на Power Cap 200 — 320–500 aut, 18–19 HD и 18–37 урона.</p></article>
 <article class="spell-card" data-level="5" data-name="summon mana viper"><header class="spell-heading"><img src="assets/summon_mana_viper.png" width="48" height="48" alt=""><div><h4 lang="en">Summon Mana Viper</h4><p class="muted">Уровень 5 · 5 MP · Summoning / Hexes · Power Cap 100</p></div></header>
-<p>Призывает змею, чьи укусы быстро истощают магические резервы врагов. Более сильный cast усиливает её антимагическое воздействие.</p></article>
+<p>Призывает змею, чьи укусы быстро истощают магические резервы врагов. Более сильное заклинание призывает змею с большими HD.</p>
+<p><strong>Змея:</strong> <code class="formula">7 + div_rand_round(P, 12)</code> HD: 7 HD при P = 0, 15–16 HD на Power Cap 100.</p></article>
 </section>
 <section id="level-6" class="spell-level"><h3>Уровень 6</h3>
 <article class="spell-card" data-level="6" data-name="summon cactus giant"><header class="spell-heading"><img src="assets/summon_cactus_giant.png" width="48" height="48" alt=""><div><h4 lang="en">Summon Cactus Giant</h4><p class="muted">Уровень 6 · 6 MP · Summoning · Power Cap 200</p></div></header>
-<p>Призывает воина-кактуса. Враги, атакующие его в ближнем бою, получают ответный урон от колючек. Более сильное заклинание призывает более взрослого и крепкого воина.</p></article>
+<p>Призывает воина-кактуса. Враги, атакующие его в ближнем бою, получают ответный урон от колючек. Более сильное заклинание призывает более крепкого воина.</p>
+<p><strong>Кактус:</strong> для начальных HP игра берёт <code class="formula">A = P + 27</code>, <code class="formula">V = div_rand_round(33 × A, 100)</code> и вычисляет <code class="formula">A − V + random2avg(2 × V, 8)</code>. При P = 0 — 18–36 HP, на Power Cap 200 — 152–302 HP. Ответный урон колючек не масштабируется: 5d8 (5–40) до AC.</p></article>
 </section></section>
 
 <section id="level-7-9" class="spell-band"><h2>Уровни 7–9</h2>
 <section id="level-7" class="spell-level"><h3>Уровень 7</h3>
 <article class="spell-card" data-level="7" data-name="haunt"><header class="spell-heading"><img src="assets/haunt.png" width="48" height="48" alt=""><div><h4 lang="en">Haunt</h4><p class="muted">Уровень 7 · 7 MP · Summoning / Necromancy · дальность LOS · Power Cap 200</p></div></header>
-<p>Призывает призраков непосредственно к выбранному врагу. Они преследуют только эту цель и быстро исчезают после её смерти; сила заклинания влияет на число призраков.</p></article>
+<p>Призывает призраков непосредственно к выбранному врагу. Они преследуют только эту цель и быстро исчезают после её смерти; сила заклинания влияет на число призраков.</p>
+<p><strong>Число попыток призыва:</strong> <code class="formula">min(6, 2 + random2avg(1 + div_rand_round(P, 18), 2))</code>. При P = 0 — 2 попытки, на Power Cap 200 — 2–6.</p></article>
 <article class="spell-card" data-level="7" data-name="malign gateway"><header class="spell-heading"><img src="assets/malign_gateway.png" width="48" height="48" alt=""><div><h4 lang="en">Malign Gateway</h4><p class="muted">Уровень 7 · 7 MP · Summoning / Translocations · Power Cap 200</p></div></header>
-<p>Открывает портал в осквернённый мир; для него нужно свободное пространство. Из портала выходит щупальце, временно подчинённое заклинателю. Когда портал исчезает, щупальце отделяется и нападает на своего создателя.</p></article>
+<p>Открывает портал в осквернённый мир; для него нужно свободное пространство. Из портала выходит щупальце, временно подчинённое заклинателю. Щупальце может взбеситься ещё до закрытия портала; после закрытия оно отделяется и становится враждебным ко всем.</p>
+<p><strong>Подчинение щупальца:</strong> исходное значение таймера — <code class="formula">10 × (random2avg(P, 6) − random2(4))</code> aut. При P = 0 бросок неположителен (−30…0 aut, положительной длительности нет); на Power Cap 200 возможны значения от −30 до 1990 aut, но закрытие портала прерывает подчинение раньше. Таймер самого портала после появления щупальца — 120–420 aut независимо от силы.</p></article>
 <article class="spell-card" data-level="7" data-name="summon hydra"><header class="spell-heading"><img src="assets/summon_hydra.png" width="48" height="48" alt=""><div><h4 lang="en">Summon Hydra</h4><p class="muted">Уровень 7 · 7 MP · Summoning · Power Cap 200</p></div></header>
-<p>На короткое время призывает многоголовую гидру. Сила заклинания определяет количество её голов.</p></article>
+<p>На короткое время призывает многоголовую гидру. Сила заклинания определяет количество её голов.</p>
+<p><strong>Число голов:</strong> <code class="formula">max(4, min(div_rand_round(random2(1 + P), 6), M))</code>, где <code>M</code> равно 12 с вероятностью 1/6, иначе 8. При P = 0 — ровно 4 головы, на Power Cap 200 — 4–8 при обычном пределе или 4–12 при редком. Начальный таймер — 40–140 aut при любой силе.</p></article>
 <article class="spell-card" data-level="7" data-name="sphinx sisters"><header class="spell-heading"><img src="assets/sphinx_sisters.png" width="48" height="48" alt=""><div><h4 lang="en">Sphinx Sisters</h4><p class="muted">Уровень 7 · 7 MP · Summoning / Hexes · Power Cap 200</p></div></header>
-<p>Призывает двух сфинксов: они ослабляют врагов чарами и атакуют сильными порывами ветра. Более высокая сила заклинания повышает их прочность и силу заклинаний.</p></article>
+<p>Призывает двух сфинксов: они ослабляют врагов чарами и атакуют сильными порывами ветра. Более высокая сила заклинания повышает их прочность и силу заклинаний.</p>
+<p><strong>Сфинксы:</strong> у Sphinx Marauder <code class="formula">9 + div_rand_round(P, 25)</code> HD, у Guardian Sphinx на 5 HD больше. При P = 0 — 9 и 14 HD, на Power Cap 200 — 17 и 22 HD соответственно.</p></article>
 </section>
 <section id="level-8" class="spell-level"><h3>Уровень 8</h3>
 <article class="spell-card" data-level="8" data-name="summon horrible things"><header class="spell-heading"><img src="assets/summon_horrible_things.png" width="48" height="48" alt=""><div><h4 lang="en">Summon Horrible Things</h4><p class="muted">Уровень 8 · 8 MP · Summoning · Power Cap 200</p></div></header>
-<p>Открывает врата в Бездну и призывает оттуда двух или более чудовищ. Касание её ткани навлекает на заклинателя Doom, поэтому сила призыва может обернуться опасными последствиями.</p></article>
+<p>Открывает врата в Бездну и призывает оттуда двух или более чудовищ. Касание её ткани навлекает на заклинателя Doom, независимо от Spell Power.</p>
+<p><strong>Состав:</strong> число tentacled monstrosities <code>T</code> равно 2, если <code>random2(P) &gt; 120</code>; иначе новый бросок <code>random2(P) &gt; 50</code> даёт одну, а при неудаче не будет ни одной. Large abominations: <code class="formula">random_range(2, 4) + x_chance_in_y(P, 200) + (T == 0)</code>, где успешная проверка шанса добавляет 1. При P = 0 — 3–5 abominations и 0 monstrosities; на Power Cap 200 — 4–6 abominations при T = 0 или 3–5 при T = 1–2. Цена — 2–5 Doom плюс ещё 6–10 с вероятностью 1/4.</p></article>
 </section>
 <section id="level-9" class="spell-level"><h3>Уровень 9</h3>
 <article class="spell-card" data-level="9" data-name="dragon's call"><header class="spell-heading"><img src="assets/summon_dragon.png" width="48" height="48" alt=""><div><h4 lang="en">Dragon's Call</h4><p class="muted">Уровень 9 · 9 MP · Summoning · Power Cap 200</p></div></header>
-<p>Поддерживаемое заклинание постепенно призывает драконов, сражающихся с врагами. Каждый новый дракон расходует магические резервы; длительность призыва и виды драконов зависят от силы. После окончания заклинание нельзя сразу применить снова.</p></article>
+<p>Поддерживаемое заклинание постепенно призывает драконов, сражающихся с врагами. Каждый новый дракон расходует магические резервы; длительность призыва и виды драконов зависят от силы. После окончания заклинание нельзя сразу применить снова.</p>
+<p><strong>Окно призыва:</strong> <code class="formula">15 + div_rand_round(P, 5) + random2(15)</code> обычных ходов по 10 aut: 15–29 при P = 0 и 55–69 на Power Cap 200. Каждый появившийся дракон стоит ещё 2–3 MP. <strong>Вид дракона:</strong> при <code>random2(P) ≥ 80</code> или с независимым шансом 1/6 выпадает golden либо quicksilver dragon. Иначе при результате ≥ 40 или с новым шансом 1/6 выпадает iron, shadow либо storm dragon; в остальных случаях — fire либо ice dragon. Шанс первой группы — 1/6 при P = 0 и 2/3 на Power Cap 200.</p></article>
 </section></section>
 
 <details id="sources"><summary>Проверенные источники DCSS 0.35.0</summary><p>Список заклинаний, уровень, школы, дальность, Power Cap и tiles сверены с <a href="https://github.com/crawl/crawl/blob/c5371359e89cfeca8e81a352f17019da98ac79e1/crawl-ref/source/spl-data.h">метаданными заклинаний</a> и книгами игрока в <a href="https://github.com/crawl/crawl/blob/c5371359e89cfeca8e81a352f17019da98ac79e1/crawl-ref/source/book-data.h">book-data.h</a>. Базовая стоимость MP — уровень заклинания; это подтверждено в <a href="https://github.com/crawl/crawl/blob/c5371359e89cfeca8e81a352f17019da98ac79e1/crawl-ref/source/spl-util.cc#L545-L569">spell_mana</a>. Описания эффектов сверены с <a href="https://github.com/crawl/crawl/blob/c5371359e89cfeca8e81a352f17019da98ac79e1/crawl-ref/source/dat/descript/spells.txt">описаниями заклинаний</a> в pinned commit <code>c5371359e89cfeca8e81a352f17019da98ac79e1</code>.</p></details>
